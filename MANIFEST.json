@@ -1,7 +1,7 @@
 {
  "label": "TRIAGE",
  "format": "kcompare-package-1",
- "built": "2026-12-03T17:54:00Z",
+ "built": "2026-12-03T18:02:38Z",
  "run_started": "20261203T112048Z",
  "tool_shas_at_run": {
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
@@ -12,7 +12,7 @@
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
-  "package.py": "78101bf0e0a53bc6a7f3991cac87a3f1025f555ec9170f7472618652ab59cb81",
+  "package.py": "6a8d2eaa671b22bc488f5c78a696a84d6cbb9f00a06ef8545aa5b7eec609e9b5",
   "README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
   "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
   "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
@@ -244,7 +244,7 @@
  },
  "files": {
   "checks/d_names.json": "cf01ffb8d4d0dc3ce771b0fbe6a99bd59ecde761e8efc0020796c304ab4829c2",
-  "checks/structural.json": "02ab5cf2a975d33738d9dd3f2da7eccea019070d4d467a0a6d4df85d5ea2f483",
+  "checks/structural.json": "dd41102149d95816da6cc3ad43bbc860d7336d2c10a7f01bf809e52f14262b6a",
   "evidence/d_cheap20.log": "81f4ad20af05d511a93254df74c3625528b0afefd20bfa4987d3b1217e55c368",
   "evidence/d_summary.json": "c4347e541497197d5436961f36b5c546a8a371f7e2f99d554d5b2845d20845a3",
   "evidence/iia_head_base.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
@@ -272,7 +272,7 @@
   "plants/plants_short_b/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
   "plants/plants_short_b/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
   "README.md": "716d647bc77aef34208b0b6be8bdad58577fc8275b8440bf84d8af04d39186e4",
-  "RERUN.md": "ceef38971d9e87ef8621f95c7e207546f8a52d2beeb32ed0d69f8fddba5de4fa",
+  "RERUN.md": "9c6c68e7bf987b3226505195eeac179edcb52c11e3ee7b76a1343636e1f68f48",
   "run/all.json": "a8d901e788129a7e1560330e61fa92454a515211aaeeabf40d4144fc5bf21f57",
   "run/compare_long_short_a/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
   "run/compare_long_short_a/attrib/a.modules.tsv": "32cc4aa4ec42483ddb3d7a72a67aa91378fb0184f0f7a0999126ca6e591c8522",
@@ -453,7 +453,7 @@
   "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
-  "tool/package.py": "78101bf0e0a53bc6a7f3991cac87a3f1025f555ec9170f7472618652ab59cb81",
+  "tool/package.py": "6a8d2eaa671b22bc488f5c78a696a84d6cbb9f00a06ef8545aa5b7eec609e9b5",
   "tool/README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
   "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
  }

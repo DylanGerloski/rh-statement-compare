@@ -16,11 +16,13 @@ LONG is established by (ii-a) and (ii-b), not by its top theorem (Architect 11f)
 
 1. Set up each project above. LONG builds `Statements` only, because its `Main` is about 175k modules.
    Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
-   was built on Windows with core.autocrlf=true; each tree's line endings are in `MANIFEST.json` `line_endings`
-   (LONG LF, SHORT_A CRLF, SHORT_B CRLF). To reproduce that build exactly,
-   clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string literal; R0's
-   closure is all Mathlib (its oleans fetched by `lake exe cache get`) and Lean core (from elan's toolchain), so no
-   R0 verdict depends on it (Architect 11n (L)).
+   was built on Windows with core.autocrlf=true; each project's own files' line endings are in `MANIFEST.json`
+   `line_endings` (LONG LF, SHORT_A CRLF, SHORT_B CRLF). To reproduce that
+   build exactly, clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string
+   literal. R0's closure is drawn from Mathlib, the packages Mathlib depends on, and Lean core. Every package's oleans
+   are fetched by `lake exe cache get`, and core comes with elan's toolchain, so no R0 verdict depends on any source's
+   line endings (Architect 11n (L)). `line_endings` in MANIFEST.json counts each project's own files, not
+   .lake/packages.
    Pin checks of a CRLF tree read "equal to the commit's blobs up to CRLF->LF", never byte-equal.
    Pin checks (Architect 11p):
    - `<SHORT_A>` against 72fead102f:grh-compact: 807 of 807 files in git equal up to CRLF->LF, 0 differ, 0 only in git, 1 only on disk (`evidence/shorta_pin.json`).

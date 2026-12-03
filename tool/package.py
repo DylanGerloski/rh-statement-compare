@@ -126,11 +126,17 @@ def scrub_text(s: str, pmap: list[tuple[str, str]]) -> str:
     return s
 
 
+def package_files(root: Path):
+    """Every file under ROOT except a top-level .git/ (Hearth #82053: the package is its own git repo, and a clone of
+    it must pass `check .`; .git holds the repository, not the package)."""
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and p.relative_to(root).parts[0] != ".git":
+            yield p
+
+
 def scan(root: Path) -> list[str]:
     hits, pats = [], forbidden()
-    for p in sorted(root.rglob("*")):
-        if p.is_dir():
-            continue
+    for p in package_files(root):
         rel = p.relative_to(root).as_posix()
         for pat in pats:
             if pat.search(rel):
@@ -209,6 +215,11 @@ def build(run: Path, out: Path, pins: Path | None, tool_dir: Path = HERE, requir
                                              pmap), encoding="utf-8",
                                   newline="\n")
     sc = structural(run, projects)
+    mixed = {r: {g: len(v) for g, v in gs.items()} for r, gs in sc["githash_by_side"].items() if len(gs) > 1}
+    if mixed:
+        shutil.rmtree(out, ignore_errors=True)
+        raise SystemExit("REFUSED: a side's exports carry more than one lean_githash (Sage #81689 item 2): "
+                         + json.dumps(mixed))
     (out / "checks").mkdir(exist_ok=True)
     (out / "checks" / "structural.json").write_text(scrub_text(json.dumps(sc, indent=1), pmap), encoding="utf-8",
                                                      newline="\n")
@@ -381,7 +392,24 @@ def structural(run: Path, projects: dict[str, str]) -> dict:
              and any(v["scope"] == "page check" for v in holders.values())
              and all(v["one_holder"] for v in holders.values() if v["scope"] == "page check"))
     return {"label": LABEL, "rule": "Architect #81801 items 2-3, criteria RULING 11i / AMENDMENT 11j",
-            "export_headers": hdr, "packages": pk, "search_paths": list(holders.values()), "holds": holds}
+            "export_headers": hdr, "packages": pk, "search_paths": list(holders.values()), "holds": holds,
+            "githash_by_side": githash_by_side(hdr, projects)}
+
+
+def githash_by_side(hdr: dict, projects: dict) -> dict:
+    """Sage #81689 item 2: every export of one side carries one lean_githash, so ELAN_HOME or another lake on PATH
+    cannot swap the Lean binary for one stage unseen. A side is the project whose directory holds an export's search
+    path entries (shadow, run and toolchain entries set aside); an export under no project, or under two (the toy
+    selftest), is not a side's and is not counted."""
+    out: dict[str, dict[str, list[str]]] = {}
+    for rel, hs in hdr.items():
+        roots = [v[0] for k, *v in hs if k == "search_path" and v]
+        gh = next((v[0] for k, *v in hs if k == "lean_githash" and v), "-")
+        sides = {r for r, d in projects.items()
+                 if any(Path(x).resolve().as_posix().startswith(Path(d).resolve().as_posix() + "/") for x in roots)}
+        if len(sides) == 1:
+            out.setdefault(sides.pop(), {}).setdefault(gh, []).append(rel)
+    return out
 
 
 PLAN_PROJECTS = ["LONG", "SHORT_A", "SHORT_B"]  # the plan's three sides (Hearth #81526, #81537)
@@ -675,11 +703,13 @@ Paths in every record are written as role placeholders. Each one must point at:
 
 1. Set up each project above. LONG builds `Statements` only, because its `Main` is about 175k modules.
    Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
-   was built on Windows with core.autocrlf=true; each tree's line endings are in `MANIFEST.json` `line_endings`
-   ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). To reproduce that build exactly,
-   clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string literal; R0's
-   closure is all Mathlib (its oleans fetched by `lake exe cache get`) and Lean core (from elan's toolchain), so no
-   R0 verdict depends on it (Architect 11n (L)).
+   was built on Windows with core.autocrlf=true; each project's own files' line endings are in `MANIFEST.json`
+   `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). To reproduce that
+   build exactly, clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string
+   literal. R0's closure is drawn from Mathlib, the packages Mathlib depends on, and Lean core. Every package's oleans
+   are fetched by `lake exe cache get`, and core comes with elan's toolchain, so no R0 verdict depends on any source's
+   line endings (Architect 11n (L)). `line_endings` in MANIFEST.json counts each project's own files, not
+   .lake/packages.
    Pin checks of a CRLF tree read "equal to the commit's blobs up to CRLF->LF", never byte-equal.{pin_text}
 2. Run everything, in order. Each stage stops the chain on failure:
 
@@ -698,7 +728,7 @@ def check(pkg: Path) -> int:
     man = json.loads((pkg / "MANIFEST.json").read_text(encoding="utf-8"))
     files = man["files"]
     bad = []
-    on_disk = {p.relative_to(pkg).as_posix() for p in pkg.rglob("*") if p.is_file()} - {"MANIFEST.json"}
+    on_disk = {p.relative_to(pkg).as_posix() for p in package_files(pkg)} - {"MANIFEST.json"}
     for rel in sorted(set(files) | on_disk):
         if rel not in files:
             bad.append(f"unlisted file {rel}")
@@ -770,6 +800,12 @@ def selftest() -> int:
           and '"evidence/iia.json"' in aj and str(evd) not in aj)
         t("plant source copied", (pkg / "plants" / "plants_short_a" / "work" / "shadow_a_src" / "Mathlib" / "RZ.lean").exists())
         t("check passes on the fresh package", check(pkg) == 0)
+        (pkg / ".git" / "objects").mkdir(parents=True)
+        (pkg / ".git" / "objects" / "x").write_text("repo object\n", encoding="utf-8")
+        (pkg / ".gitx").write_text("not the repo\n", encoding="utf-8")
+        t("a top-level .git/ is not the package; any other unlisted file still fails",
+          check(pkg) != 0 and (pkg / ".gitx").unlink() is None and check(pkg) == 0)
+        shutil.rmtree(pkg / ".git")
         (pkg / "run" / "compare_long_short_a" / "a.hashes.tsv").write_text("X\tdefn\t01\n", encoding="utf-8")
         t("check fails on a tampered file", check(pkg) != 0)
 
@@ -793,6 +829,15 @@ def selftest() -> int:
         t("a relative path with one-letter parts passes the scan", not scan(rel_dir))
         (rel_dir / "x.unknownsuffix").write_text("cache at " + str(Path.home() / "elsewhere") + "\n", encoding="utf-8")
         t("the scan reads a file of any suffix", bool(scan(rel_dir)))
+        pa, pb = tmp / "projA", tmp / "projB"
+        sp = lambda d: ["search_path", str(d / ".lake" / "build" / "lib" / "lean")]   # noqa: E731
+        gbs = githash_by_side({"x/a.export.tsv": [["lean_githash", "g1"], sp(pa)],
+                               "y/a.export.tsv": [["lean_githash", "g2"], sp(pa)],
+                               "x/b.export.tsv": [["lean_githash", "g1"], sp(pb)],
+                               "selftest/t.export.tsv": [["lean_githash", "g3"], sp(pa), sp(pb)]},
+                              {"A": str(pa), "B": str(pb)})
+        t("githash by side: a swapped binary on one side shows as two githashes, the two-project selftest is no side's",
+          sorted(gbs["A"]) == ["g1", "g2"] and list(gbs["B"]) == ["g1"] and "g3" not in str(gbs))
         (rel_dir / "x.unknownsuffix").unlink()
         copy_scrubbed_src = rel_dir / "b.log"
         copy_scrubbed_src.write_text("LEAN_PATH=" + str(tool) + "\\x\n", encoding="utf-8")

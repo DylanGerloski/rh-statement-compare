@@ -8416,5 +8416,67 @@
    "one_holder": true
   }
  ],
- "holds": true
+ "holds": true,
+ "githash_by_side": {
+  "LONG": {
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6": [
+    "compare_long_short_a/a.export.tsv",
+    "compare_long_short_b/a.export.tsv",
+    "rootcheck_long/r0.export.tsv",
+    "rootcheck_long/top.export.tsv",
+    "self_long/a.export.tsv",
+    "self_long/b.export.tsv"
+   ]
+  },
+  "SHORT_A": {
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc": [
+    "compare_long_short_a/b.export.tsv",
+    "compare_short_b_short_a/b.export.tsv",
+    "plants_short_a/a/a.export.tsv",
+    "plants_short_a/a/b.export.tsv",
+    "plants_short_a/b/a.export.tsv",
+    "plants_short_a/b/b.export.tsv",
+    "plants_short_a/c/a.export.tsv",
+    "plants_short_a/c/b.export.tsv",
+    "plants_short_a/d/a.export.tsv",
+    "plants_short_a/d/b.export.tsv",
+    "plants_short_a/e/a.export.tsv",
+    "plants_short_a/e/b.export.tsv",
+    "plants_short_a/f/a.export.tsv",
+    "plants_short_a/f/b.export.tsv",
+    "plants_short_a/g/a.export.tsv",
+    "plants_short_a/g/b.export.tsv",
+    "plants_short_a/z0/a.export.tsv",
+    "plants_short_a/z0/b.export.tsv",
+    "rootcheck_short_a/head.export.tsv",
+    "rootcheck_short_a/r0.export.tsv",
+    "rootcheck_short_a/top.export.tsv"
+   ]
+  },
+  "SHORT_B": {
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc": [
+    "compare_long_short_b/b.export.tsv",
+    "compare_short_b_short_a/a.export.tsv",
+    "plants_short_b/a/a.export.tsv",
+    "plants_short_b/a/b.export.tsv",
+    "plants_short_b/b/a.export.tsv",
+    "plants_short_b/b/b.export.tsv",
+    "plants_short_b/c/a.export.tsv",
+    "plants_short_b/c/b.export.tsv",
+    "plants_short_b/d/a.export.tsv",
+    "plants_short_b/d/b.export.tsv",
+    "plants_short_b/e/a.export.tsv",
+    "plants_short_b/e/b.export.tsv",
+    "plants_short_b/f/a.export.tsv",
+    "plants_short_b/f/b.export.tsv",
+    "plants_short_b/g/a.export.tsv",
+    "plants_short_b/g/b.export.tsv",
+    "plants_short_b/z0/a.export.tsv",
+    "plants_short_b/z0/b.export.tsv",
+    "rootcheck_short_b/head.export.tsv",
+    "rootcheck_short_b/r0.export.tsv",
+    "rootcheck_short_b/top.export.tsv"
+   ]
+  }
+ }
 }
