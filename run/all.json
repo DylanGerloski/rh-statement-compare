@@ -1,0 +1,177 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
+  "rh_instance.py": "7003b4ef6c96053bdffb4a04b181ddbf8c35df0415cc627329f54bafb0e3bd18"
+ },
+ "args": {
+  "long": "<LONG>",
+  "short_a": "<SHORT_A>",
+  "top_import": "Main",
+  "top_import_long": "Statements",
+  "top_decl": "riemannHypothesis",
+  "tc_a": "leanprover/lean4:v4.35.0",
+  "tc_b": "leanprover/lean4:v4.33.1",
+  "lean_arg": [],
+  "long_iia": "evidence/long_iia_summary.json",
+  "long_evidence": [
+   "evidence/long_census.json",
+   "evidence/long_census_plants.json"
+  ]
+ },
+ "started": "20261203T112048Z",
+ "stages": {
+  "toy_selftest": {
+   "rc": 0,
+   "ok": true
+  },
+  "rh_plants_short_a": {
+   "fails": [],
+   "ok": true
+  },
+  "long_iia": {
+   "file": "evidence/long_iia_summary.json",
+   "sha256": "7eaa05439afbc962213d9f9f74ed3a7977fce00961fbe69560edd095e49132bf",
+   "conditions": {
+    "verdict.ii_a == PASS": true,
+    "verdict.ii_c == PASS": true,
+    "rev == 40e56bab026552e089d7afcfeff08d2defb9c005": true,
+    "runs.base.head_rc == 0": true,
+    "head == RiemannHypothesis": true,
+    "error is null": true,
+    "iia_head_base.log sha256 == summary.log_sha256": true,
+    "iia_head_restored.log sha256 == summary.log_sha256": true
+   },
+   "failed": [],
+   "verdict": "ESTABLISHED",
+   "ok": true
+  },
+  "long_evidence": {
+   "files": {
+    "evidence/long_census.json": "7527a2488d8826230ef8cb9fb84f75aad0198b1f53ecc8bc32c97d0b7c056be1",
+    "evidence/long_census_plants.json": "faa03b42a57724396c9ee59229d98b938b2d04a9e6ea41c38aaf0bc747db0f80"
+   },
+   "missing": [],
+   "ok": true
+  },
+  "rootcheck_long": {
+   "byte_equal": true,
+   "page_check": false,
+   "note": "extra: R0 vs Statements on LONG; not a page check",
+   "ok": true
+  },
+  "rootcheck_short_a": {
+   "byte_equal": true,
+   "head": {
+    "decl": "riemannHypothesis",
+    "kind": [
+     "thm"
+    ],
+    "type_head": [
+     "RiemannHypothesis"
+    ],
+    "bare_const": [
+     "1"
+    ],
+    "module": [
+     "Main"
+    ],
+    "githash": [
+     "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+    ],
+    "cheap_route_open": true
+   },
+   "page_check": true,
+   "stop_reason": null,
+   "ok": true
+  },
+  "self_long": {
+   "rc": 0,
+   "ok": true
+  },
+  "compare_long_short_a": {
+   "rc": 0,
+   "route": "R0",
+   "manifest": "<RUN>\\compare_long_short_a\\manifest.json",
+   "ok": true
+  },
+  "rh_plants_short_b": {
+   "fails": [],
+   "ok": true
+  },
+  "long_tree": {
+   "statements_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+   "oleans": [
+    "<LONG>\\.lake\\build\\lib\\lean\\Statements.olean"
+   ],
+   "source_at_pin": true,
+   "olean_newer": false,
+   "lake_no_build_rc": 0,
+   "lake_no_build_tail": "All targets up-to-date (8706 jobs).\n",
+   "olean_up_to_date": true,
+   "iia_dir_absent": true,
+   "lake_files": {
+    "lake-manifest.json": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c"
+   },
+   "lake_files_at_pin": true,
+   "ok": true
+  },
+  "rootcheck_short_b": {
+   "byte_equal": true,
+   "head": {
+    "decl": "riemannHypothesis",
+    "kind": [
+     "thm"
+    ],
+    "type_head": [
+     "RiemannHypothesis"
+    ],
+    "bare_const": [
+     "1"
+    ],
+    "module": [
+     "Main"
+    ],
+    "githash": [
+     "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+    ],
+    "cheap_route_open": true
+   },
+   "page_check": true,
+   "stop_reason": null,
+   "ok": true
+  },
+  "compare_long_short_b": {
+   "rc": 0,
+   "route": "R0",
+   "manifest": "<RUN>\\compare_long_short_b\\manifest.json",
+   "ok": true
+  },
+  "compare_short_b_short_a": {
+   "rc": 0,
+   "ok": true
+  }
+ },
+ "projects": {
+  "LONG": "<LONG>",
+  "SHORT_A": "<SHORT_A>",
+  "SHORT_B": "<SHORT_B>"
+ },
+ "toolchains": {
+  "a": "leanprover/lean4:v4.35.0",
+  "b": "leanprover/lean4:v4.33.1"
+ },
+ "resumed": [
+  "20261203T163318Z"
+ ],
+ "evidence": [
+  "evidence/long_iia_summary.json",
+  "evidence/iia_head_base.log",
+  "evidence/iia_head_restored.log",
+  "evidence/long_census.json",
+  "evidence/long_census_plants.json"
+ ]
+}

@@ -1,0 +1,469 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e"
+ },
+ "started": "2026-12-03T11:45:29Z",
+ "a": {
+  "pins": {
+   "dir": "<LONG>",
+   "lean_toolchain": "leanprover/lean4:v4.33.1",
+   "packages": [
+    {
+     "name": "mathlib",
+     "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+     "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+     "name": "plausible",
+     "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+     "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+     "name": "LeanSearchClient",
+     "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+     "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+     "name": "importGraph",
+     "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+     "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+     "name": "proofwidgets",
+     "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+     "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+     "name": "aesop",
+     "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+     "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+     "name": "Qq",
+     "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+     "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+     "name": "batteries",
+     "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+     "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+     "name": "Cli",
+     "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+     "url": "https://github.com/leanprover/lean4-cli"
+    }
+   ],
+   "tree": {
+    "files": 5,
+    "sha256": "86909aca817dd2c98579e29139b1d6304e5cca8da8da6fd981055d47a7b60a3b"
+   },
+   "git_head": null,
+   "lake_manifest_sha256": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774"
+  },
+  "decl": "RiemannHypothesis",
+  "shadow": [],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\compare_long_short_a\\a.export.tsv",
+    "--import",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "--root",
+    "RiemannHypothesis"
+   ],
+   "cwd": "<LONG>",
+   "rc": 0,
+   "seconds": 18.4,
+   "stdout_tail": "kexport: walked 5327 constants, 168216 nodes, 2079 proof-only, out <RUN>\\compare_long_short_a\\a.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\compare_long_short_a\\a.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "5ba0664e77016bfef5e969f5dfc1118ea5570ae18a9d5ee24bd703039c62c313"
+  },
+  "lean_githash": [
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+   ],
+   [
+    "lean_version",
+    "4.33.1"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<LONG>\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+   ],
+   [
+    "import",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta <LONG>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "3221"
+   ],
+   [
+    "package",
+    "mathlib manifest_rev=0df444a360eaa60ab8c11dca51a86af692955474 checked_out=0df444a360eaa60ab8c11dca51a86af692955474"
+   ],
+   [
+    "package",
+    "plausible manifest_rev=b7eb3304aeae834b12dda98993a37f6a41f6f0bb checked_out=b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+   ],
+   [
+    "package",
+    "LeanSearchClient manifest_rev=5f4d51b81cbd3f6b32b156bfad9056621a040404 checked_out=5f4d51b81cbd3f6b32b156bfad9056621a040404"
+   ],
+   [
+    "package",
+    "importGraph manifest_rev=16f02aa7642864af59f1ff0e384a015994db9118 checked_out=16f02aa7642864af59f1ff0e384a015994db9118"
+   ],
+   [
+    "package",
+    "proofwidgets manifest_rev=4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 checked_out=4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+   ],
+   [
+    "package",
+    "aesop manifest_rev=3448c0bcc5ce01b2d1546e483ec3620e32df3d0e checked_out=3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+   ],
+   [
+    "package",
+    "Qq manifest_rev=92c15be17b7caf78c2ad767ec40f89052d908d81 checked_out=92c15be17b7caf78c2ad767ec40f89052d908d81"
+   ],
+   [
+    "package",
+    "batteries manifest_rev=4488d40d070b9700d4d5a6aa342f0d40c31b2a2d checked_out=4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+   ],
+   [
+    "package",
+    "Cli manifest_rev=6130a47896ce867c6a4a55373441e59e565bad0f checked_out=6130a47896ce867c6a4a55373441e59e565bad0f"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "RiemannHypothesis"
+   ],
+   [
+    "root_kind",
+    "defn"
+   ],
+   [
+    "root_type_head",
+    "(not a constant)"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta"
+   ]
+  ],
+  "counts": {
+   "walked": 5327,
+   "nodes": 168216,
+   "proof_only": 2079
+  },
+  "table_sha256": "185a4d5e232dae2f9a0606ff12b3e614512b437bb8a4e45a2cc08dfd3fccec3e"
+ },
+ "b": {
+  "pins": {
+   "dir": "<SHORT_A>",
+   "lean_toolchain": "leanprover/lean4:v4.35.0",
+   "packages": [
+    {
+     "name": "mathlib",
+     "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+     "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+     "name": "plausible",
+     "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+     "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+     "name": "LeanSearchClient",
+     "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+     "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+     "name": "importGraph",
+     "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+     "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+     "name": "proofwidgets",
+     "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+     "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+     "name": "aesop",
+     "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+     "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+     "name": "Qq",
+     "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+     "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+     "name": "batteries",
+     "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+     "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+     "name": "Cli",
+     "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+     "url": "https://github.com/leanprover/lean4-cli"
+    }
+   ],
+   "tree": {
+    "files": 808,
+    "sha256": "41137a5dcb7005e028e7cbc56f44cc711ddefaf9cce30bb7e29103d69e98e5a5"
+   },
+   "git_head": null,
+   "lake_manifest_sha256": "ff0cd80780246605d74442272ae33aaefd407a062ada68e9ccbb49904f341422"
+  },
+  "decl": "RiemannHypothesis",
+  "shadow": [],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\compare_long_short_a\\b.export.tsv",
+    "--import",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "--root",
+    "RiemannHypothesis"
+   ],
+   "cwd": "<SHORT_A>",
+   "rc": 0,
+   "seconds": 107.7,
+   "stdout_tail": "kexport: walked 5376 constants, 168870 nodes, 2104 proof-only, out <RUN>\\compare_long_short_a\\b.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\compare_long_short_a\\b.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "3616e3aa9ddd818ddfd1195ec8b712388724633a944d37a6195d9ccc5d3c292e"
+  },
+  "lean_githash": [
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+   ],
+   [
+    "lean_version",
+    "4.35.0"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "import",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta <SHORT_A>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "3337"
+   ],
+   [
+    "package",
+    "mathlib manifest_rev=56a005855ea17e0b0958f73ec801ae140b0a1679 checked_out=56a005855ea17e0b0958f73ec801ae140b0a1679"
+   ],
+   [
+    "package",
+    "plausible manifest_rev=dfa4f38190d07c37e315953e08b90fe2d95b3c24 checked_out=dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+   ],
+   [
+    "package",
+    "LeanSearchClient manifest_rev=d6b4c7be5be75ec4917c873ac50c756dc1436372 checked_out=d6b4c7be5be75ec4917c873ac50c756dc1436372"
+   ],
+   [
+    "package",
+    "importGraph manifest_rev=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93 checked_out=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+   ],
+   [
+    "package",
+    "proofwidgets manifest_rev=df72b022e558978a1c50264cfc4d7fec86fa8e04 checked_out=df72b022e558978a1c50264cfc4d7fec86fa8e04"
+   ],
+   [
+    "package",
+    "aesop manifest_rev=4a174c490d8707121c4a9290800489f105d85e07 checked_out=4a174c490d8707121c4a9290800489f105d85e07"
+   ],
+   [
+    "package",
+    "Qq manifest_rev=dce0ad79c486cb1fb504af04f953c3466b0c6db8 checked_out=dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+   ],
+   [
+    "package",
+    "batteries manifest_rev=66e469188fe07963e5cf666c7d4433f45b8131c5 checked_out=66e469188fe07963e5cf666c7d4433f45b8131c5"
+   ],
+   [
+    "package",
+    "Cli manifest_rev=c24fe6078c630e89b489bffe59b3e20ac30d12c8 checked_out=c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "RiemannHypothesis"
+   ],
+   [
+    "root_kind",
+    "defn"
+   ],
+   [
+    "root_type_head",
+    "(not a constant)"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta"
+   ]
+  ],
+  "counts": {
+   "walked": 5376,
+   "nodes": 168870,
+   "proof_only": 2104
+  },
+  "table_sha256": "ea1c20565b3fcf6b0e63c1cb551a81975c709f1f010b39c054b618fa9878ff7c"
+ },
+ "diff_sha256": "025303d6fa4cf4f774969df488d7d556ca16dcebdd476599bc5d9e4f5b1ddc37",
+ "counts_line": "walked a 5327 b 5376; identical 4471, differing 718, only a 138, only b 187, missing a 0 b 0, proof-only a 2079 b 2104",
+ "verdict": "DIFFERS: see diff.json and diff.txt (selftest selftest_2026-12-03T110658Z.json)",
+ "selftest": {
+  "record": "<TOOL>\\selftest_records\\selftest_2026-12-03T110658Z.json",
+  "githashes": [
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "finished": "2026-12-03T11:06:58Z"
+ },
+ "finished": "2026-12-03T11:47:42Z",
+ "rerun": "<TOOL>/rh_instance.py all --long <LONG> --short-a <SHORT_A> --tc-a leanprover/lean4:v4.35.0 --tc-b leanprover/lean4:v4.33.1 --long-iia evidence/long_iia_summary.json --long-evidence evidence/long_census.json --long-evidence evidence/long_census_plants.json --out <RUN>"
+}

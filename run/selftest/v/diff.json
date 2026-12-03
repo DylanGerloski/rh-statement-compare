@@ -1,0 +1,23 @@
+{
+ "walked_a": 72,
+ "walked_b": 73,
+ "identical": 71,
+ "differing": [
+  "Toy.idU"
+ ],
+ "only_a": [],
+ "only_b": [
+  "id"
+ ],
+ "root_pair": null,
+ "missing_a": [],
+ "missing_b": [],
+ "proof_only_a": [
+  "trivial"
+ ],
+ "proof_only_b": [
+  "trivial"
+ ],
+ "bad_a": [],
+ "bad_b": []
+}

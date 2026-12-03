@@ -1,0 +1,10 @@
+=== Toy.bound
+--- a
+defn Toy.bound.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 2) (instOfNatNat 2))
+  [safe]
++++ b
+defn Toy.bound.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 3) (instOfNatNat 3))
+  [safe]
+

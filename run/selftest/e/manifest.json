@@ -1,0 +1,233 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e"
+ },
+ "started": "2026-12-03T11:22:23Z",
+ "a": {
+  "pins": {
+   "dir": "<RUN>\\selftest\\work\\base_a",
+   "lean_toolchain": "leanprover/lean4:v4.35.0",
+   "packages": [],
+   "tree": {
+    "files": 4,
+    "sha256": "81aea0e5209a4dcc8282b1834c0e141b03812a6494453d8c95c161805ce72f88"
+   },
+   "git_head": "403aa6f082c70c5d770c4690becdd39ab62bb241",
+   "lake_manifest_sha256": "213f9267ca0bf5f99232ecabbe324ca5c2325fba021319679b30b3d7437b09cb"
+  },
+  "decl": "Toy.top",
+  "shadow": [],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\selftest\\e\\a.export.tsv",
+    "--import",
+    "KToy",
+    "--root",
+    "Toy.top"
+   ],
+   "cwd": "<RUN>\\selftest\\work\\base_a",
+   "rc": 0,
+   "seconds": 4.0,
+   "stdout_tail": "kexport: walked 72 constants, 792 nodes, 1 proof-only, out <RUN>\\selftest\\e\\a.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\selftest\\e\\a.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "3d9aa294fb455295c1002bf0df84faf749f6bed6419aae7427e949a687298a15"
+  },
+  "lean_githash": [
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+   ],
+   [
+    "lean_version",
+    "4.35.0"
+   ],
+   [
+    "search_path",
+    "<RUN>\\selftest\\work\\base_a\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "import",
+    "KToy <RUN>\\selftest\\work\\base_a\\.lake\\build\\lib\\lean\\KToy.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "136"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "Toy.top"
+   ],
+   [
+    "root_kind",
+    "thm"
+   ],
+   [
+    "root_type_head",
+    "Or"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "KToy"
+   ]
+  ],
+  "counts": {
+   "walked": 72,
+   "nodes": 792,
+   "proof_only": 1
+  },
+  "table_sha256": "a834eb8750d712eab4907513f65f3cc8f09f8e8f586b11915855963422de4b81"
+ },
+ "b": {
+  "pins": {
+   "dir": "<RUN>\\selftest\\work\\plant_e",
+   "lean_toolchain": "leanprover/lean4:v4.33.1",
+   "packages": [],
+   "tree": {
+    "files": 4,
+    "sha256": "4ffaa0b02bec53749dfa663cdc1dff5845184662a06baabac557cf8ebb407fea"
+   },
+   "git_head": "403aa6f082c70c5d770c4690becdd39ab62bb241",
+   "lake_manifest_sha256": "12bcdae2d71600c024d3a5797baba88be434c1a356a7bf170a10677010c16612"
+  },
+  "decl": "Toy.top",
+  "shadow": [],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\selftest\\e\\b.export.tsv",
+    "--import",
+    "KToy",
+    "--root",
+    "Toy.top"
+   ],
+   "cwd": "<RUN>\\selftest\\work\\plant_e",
+   "rc": 0,
+   "seconds": 4.1,
+   "stdout_tail": "kexport: walked 73 constants, 793 nodes, 1 proof-only, out <RUN>\\selftest\\e\\b.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\selftest\\e\\b.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "1f0627010cb7ca766bd35773a5d337c3785e82de194d359ea280fe07d01f1709"
+  },
+  "lean_githash": [
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+   ],
+   [
+    "lean_version",
+    "4.33.1"
+   ],
+   [
+    "search_path",
+    "<RUN>\\selftest\\work\\plant_e\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+   ],
+   [
+    "import",
+    "KToy <RUN>\\selftest\\work\\plant_e\\.lake\\build\\lib\\lean\\KToy.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "136"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "Toy.top"
+   ],
+   [
+    "root_kind",
+    "thm"
+   ],
+   [
+    "root_type_head",
+    "Or"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "KToy"
+   ]
+  ],
+  "counts": {
+   "walked": 73,
+   "nodes": 793,
+   "proof_only": 1
+  },
+  "table_sha256": "51fa7d4e2aa18291c0b1f7f0b1b58d6129e3ce9cd3bc1790df72f7cacf579295"
+ },
+ "diff_sha256": "1c6101335f5178e2c39c4d31ef80555931acf36753a421c07854b53c408f3028",
+ "counts_line": "walked a 72 b 73; identical 71, differing 1, only a 0, only b 1, missing a 0 b 0, proof-only a 1 b 1",
+ "verdict": "DIFFERS: see diff.json and diff.txt (selftest selftest_2026-12-03T110658Z.json)",
+ "selftest": {
+  "record": "<TOOL>\\selftest_records\\selftest_2026-12-03T110658Z.json",
+  "githashes": [
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "finished": "2026-12-03T11:06:58Z"
+ },
+ "finished": "2026-12-03T11:22:31Z",
+ "rerun": "<TOOL>/rh_instance.py all --long <LONG> --short-a <SHORT_A> --tc-a leanprover/lean4:v4.35.0 --tc-b leanprover/lean4:v4.33.1 --long-iia evidence/long_iia_summary.json --long-evidence evidence/long_census.json --long-evidence evidence/long_census_plants.json --out <RUN>"
+}

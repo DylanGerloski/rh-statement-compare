@@ -1,0 +1,16 @@
+=== KPlant.S.mk
+--- a
+ctor KPlant.S.mk.{#0} : (Π[d] Nat, KPlant.S)
+  [induct=KPlant.S;cidx=0;p=0;f=1;unsafe=0]
++++ b
+ctor KPlant.S.mk.{#0} : (Π[d] Int, KPlant.S)
+  [induct=KPlant.S;cidx=0;p=0;f=1;unsafe=0]
+
+=== KPlant.S.rec
+--- a
+rec KPlant.S.rec.{#1} : (Π[i] (Π[d] KPlant.S, (Sort #0)), (Π[d] (Π[d] Nat, (#1 (KPlant.S.mk #0))), (Π[d] KPlant.S, (#2 #0))))
+  [all=KPlant.S;p=0;i=0;mot=1;min=1;k=0;unsafe=0]
++++ b
+rec KPlant.S.rec.{#1} : (Π[i] (Π[d] KPlant.S, (Sort #0)), (Π[d] (Π[d] Int, (#1 (KPlant.S.mk #0))), (Π[d] KPlant.S, (#2 #0))))
+  [all=KPlant.S;p=0;i=0;mot=1;min=1;k=0;unsafe=0]
+

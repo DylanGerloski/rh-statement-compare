@@ -1,0 +1,158 @@
+{
+ "label": "TRIAGE",
+ "rule": "Hearth #81804; AMENDMENT 11k (Architect #81805); Sage #81808",
+ "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+ "unit": "grh-compact",
+ "dir": "<D>",
+ "long_rev": "40e56bab026552e089d7afcfeff08d2defb9c005",
+ "started": "2026-12-03T17:00:50Z",
+ "script_sha256": "f873e2ab2d431a16413947d1bfc0b5e8e3f76c4ad55b5500b1b94bfaa6dfe940",
+ "stages": [
+  {
+   "step": "cache_get",
+   "rc": 0,
+   "wall_s": 419.0,
+   "cpu_s": 414.4,
+   "peak_commit_mb": 2399,
+   "end": "2026-12-03T17:07:59Z",
+   "log": "<FORGE_OUT>\\d\\d_cache_get.log"
+  },
+  {
+   "step": "cheap20",
+   "rc": 1,
+   "wall_s": 85.7,
+   "cpu_s": 62.0,
+   "peak_commit_mb": 9187,
+   "end": "2026-12-03T17:09:41Z",
+   "log": "evidence/d_cheap20.log"
+  }
+ ],
+ "tree_except_before": {
+  "files": 804,
+  "sha256": "771aa67ccda1d2708b834302f3f98fef1fc880a2f2e03b222481fbc1d11a01de"
+ },
+ "diffs": {
+  "lean-toolchain": "--- a/lean-toolchain\n+++ b/lean-toolchain\n@@ -1 +1 @@\n-leanprover/lean4:v4.35.0\r\n+leanprover/lean4:v4.33.1\n",
+  "lakefile.toml": "--- a/lakefile.toml\n+++ b/lakefile.toml\n@@ -13,7 +13,7 @@\n [[require]]\r\n name = \"mathlib\"\r\n git = \"https://github.com/leanprover-community/mathlib4\"\r\n-rev = \"56a005855ea17e0b0958f73ec801ae140b0a1679\"\r\n+rev = \"0df444a360eaa60ab8c11dca51a86af692955474\"\r\n \r\n [[lean_lib]]\r\n name = \"Lib\"\r\n",
+  "lake-manifest.json": "--- a/lake-manifest.json\n+++ b/lake-manifest.json\n@@ -1,117 +1,117 @@\n-{\r\n- \"version\": \"1.3.0\",\r\n- \"packagesDir\": \".lake/packages\",\r\n- \"packages\": [\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/mathlib4\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"\",\r\n-   \"rev\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\",\r\n-   \"name\": \"mathlib\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\",\r\n-   \"inherited\": false,\r\n-   \"configFile\": \"lakefile.lean\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/plausible\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\",\r\n-   \"name\": \"plausible\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"main\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/LeanSearchClient\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\",\r\n-   \"name\": \"LeanSearchClient\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"main\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/import-graph\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\",\r\n-   \"name\": \"importGraph\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"main\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/ProofWidgets4\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\",\r\n-   \"name\": \"proofwidgets\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"main\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.lean\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/aesop\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"4a174c490d8707121c4a9290800489f105d85e07\",\r\n-   \"name\": \"aesop\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"master\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/quote4\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\",\r\n-   \"name\": \"Qq\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"master\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover-community/batteries\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover-community\",\r\n-   \"rev\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\",\r\n-   \"name\": \"batteries\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"main\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  },\r\n-  {\r\n-   \"url\": \"https://github.com/leanprover/lean4-cli\",\r\n-   \"type\": \"git\",\r\n-   \"subDir\": null,\r\n-   \"scope\": \"leanprover\",\r\n-   \"rev\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\",\r\n-   \"name\": \"Cli\",\r\n-   \"manifestFile\": \"lake-manifest.json\",\r\n-   \"inputRev\": \"v4.35.0\",\r\n-   \"inherited\": true,\r\n-   \"configFile\": \"lakefile.toml\"\r\n-  }\r\n- ],\r\n- \"name\": \"GRH\",\r\n- \"lakeDir\": \".lake\",\r\n- \"fixedToolchain\": false\r\n-}\r\n+{\n+ \"version\": \"1.2.0\",\n+ \"packagesDir\": \".lake/packages\",\n+ \"packages\": [\n+  {\n+   \"url\": \"https://github.com/leanprover-community/mathlib4\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"\",\n+   \"rev\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n+   \"name\": \"mathlib\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"0df444a360eaa60ab8c11dca51a86af692955474\",\n+   \"inherited\": false,\n+   \"configFile\": \"lakefile.lean\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/plausible\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"b7eb3304aeae834b12dda98993a37f6a41f6f0bb\",\n+   \"name\": \"plausible\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"main\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/LeanSearchClient\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"5f4d51b81cbd3f6b32b156bfad9056621a040404\",\n+   \"name\": \"LeanSearchClient\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"main\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/import-graph\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"16f02aa7642864af59f1ff0e384a015994db9118\",\n+   \"name\": \"importGraph\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"main\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/ProofWidgets4\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"4be2e3d5087eeb272cf5a8853b8f9dd025ef5957\",\n+   \"name\": \"proofwidgets\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"main\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.lean\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/aesop\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"3448c0bcc5ce01b2d1546e483ec3620e32df3d0e\",\n+   \"name\": \"aesop\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"master\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/quote4\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"92c15be17b7caf78c2ad767ec40f89052d908d81\",\n+   \"name\": \"Qq\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"master\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover-community/batteries\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover-community\",\n+   \"rev\": \"4488d40d070b9700d4d5a6aa342f0d40c31b2a2d\",\n+   \"name\": \"batteries\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"main\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  },\n+  {\n+   \"url\": \"https://github.com/leanprover/lean4-cli\",\n+   \"type\": \"git\",\n+   \"subDir\": null,\n+   \"scope\": \"leanprover\",\n+   \"rev\": \"6130a47896ce867c6a4a55373441e59e565bad0f\",\n+   \"name\": \"Cli\",\n+   \"manifestFile\": \"lake-manifest.json\",\n+   \"inputRev\": \"v4.33.0\",\n+   \"inherited\": true,\n+   \"configFile\": \"lakefile.toml\"\n+  }\n+ ],\n+ \"name\": \"GRH\",\n+ \"lakeDir\": \".lake\",\n+ \"fixedToolchain\": false\n+}\n"
+ },
+ "tree_except_after": {
+  "files": 804,
+  "sha256": "771aa67ccda1d2708b834302f3f98fef1fc880a2f2e03b222481fbc1d11a01de"
+ },
+ "setup_failures": [],
+ "packages": {
+  "Cli": {
+   "head": "6130a47896ce867c6a4a55373441e59e565bad0f",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "73da3f992cad49c6d97e62e94851c11bcb14a926bbbe68d473cb1bc63def1918",
+    "lake-manifest.json": "c9883d326e2773d21a1e67f3f9b9f35b1b6d978ba252451386f7d8d51656ae40"
+   }
+  },
+  "LeanSearchClient": {
+   "head": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "63288e427e133525dbebac3efe152b43068c0230646794b2ca9d94c1b4d582cf",
+    "lake-manifest.json": "15c495488e4b67203943f84f3e33f7f70c0debfd849544d653b3ba83e4f9cabf"
+   }
+  },
+  "Qq": {
+   "head": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "2876172ef2890390b2cb1d1a587c11b697bbdf23a3436ca47479256998ecca5a",
+    "lake-manifest.json": "399c6b83ec1591fa325685b1dae869a27a2c8efcca55b9ce979547988fac4500"
+   }
+  },
+  "aesop": {
+   "head": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "87c75fa9558b252308f99f813ab4c37af7d66873cc7ab7f2cefe31d7f7098331",
+    "lake-manifest.json": "dabb1c24fdacf7cb9a8a47873c151ea080da7e2d21f03c1336caf785627caccc"
+   }
+  },
+  "batteries": {
+   "head": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "57aef8d54820bffda8a8907ed3d05a6747554bb822015c61db57f943352146b5",
+    "lake-manifest.json": "e78200de1f14e1a557c224423abad818b76795927e9716d4b6715d0f41827d36"
+   }
+  },
+  "importGraph": {
+   "head": "16f02aa7642864af59f1ff0e384a015994db9118",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "7afb1143bb32f223b3570f7e3698ac5f2d967434fff876f8d9aef5d01b41f036",
+    "lake-manifest.json": "a0683079cc90ee40cb5162ff4e7034a51557247d597b0ff0262ba00fcc636ede"
+   }
+  },
+  "mathlib": {
+   "head": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.lean": "8460f6ee80aac073ebbaafcec7ac2047d09afecca686b8cb55f96966ce19d5bb",
+    "lake-manifest.json": "56f0aa1ff2fe546d0356da6f12f15c1242a3a6d6199315ec9860be9c31209453"
+   }
+  },
+  "plausible": {
+   "head": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.toml": "85c33758dd29fa99019da4e1a8ec715ec1c7990a2fb78ea9fbca17860416ee34",
+    "lake-manifest.json": "dad8576cdc1e841035f5ca859d316179a4a7adc3d996c096fef5b09ad43209dd"
+   }
+  },
+  "proofwidgets": {
+   "head": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "porcelain": "",
+   "files_sha256": {
+    "lakefile.lean": "efea927be0f87ecc4a91e69d099f3f24ad3b151f7c5c043dbf07998b6a3e9584",
+    "lake-manifest.json": "4e7006665c64f09104a34e069b9e18b57c296564f9028838d61527345d020303"
+   }
+  }
+ },
+ "package_failures": [],
+ "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+ "modules_in_sources": 794,
+ "first_n": [
+  "Lib.General.LinearAlgebra.Base",
+  "Lib.Adelic.Adeles.CoprimeValuation",
+  "Lib.ClassField.GaloisCohomology.ContinuousCocycles",
+  "Lib.ClassField.Places.GaloisDefs",
+  "Lib.ClassField.GaloisCohomology.CyclicClass",
+  "Lib.Cohomology.Etale.Defs",
+  "Lib.Cohomology.Etale.Functoriality",
+  "Lib.Cohomology.Hodge.WitnessCocycles",
+  "Lib.General.Algebra.AdicRingHomExt",
+  "Lib.Cohomology.Etale.TestCohomology",
+  "Lib.Cohomology.Etale.TestRings",
+  "Lib.Cohomology.Etale.TestEnvelope",
+  "Lib.General.Algebra.MultivariateHensel",
+  "Lib.General.Algebra.SuccessiveApprox",
+  "Lib.General.Analysis.OstrowskiTaussky",
+  "Lib.Adelic.Adeles.AdeleTopology",
+  "Lib.Adelic.Adeles.AdeleIdempotent",
+  "Lib.ClassField.Places.LocalDefs",
+  "Lib.ClassField.Places.ProfiniteGalois",
+  "Lib.ClassField.Places.CyclotomicCharacter"
+ ],
+ "status": "NOT ESTABLISHED IN ONE ENVIRONMENT",
+ "finished": "2026-12-03T17:09:41Z",
+ "total_cpu_s": 476.4,
+ "at": "cheap20",
+ "first_error": {
+  "module": "Lib.General.LinearAlgebra.Base",
+  "line": "error: src/Lib/General/LinearAlgebra/Base.lean:21:34: Unknown constant `IsAffineAddMonoid.toHasUniqueDiv`",
+  "context": [
+   "error: src/Lib/General/LinearAlgebra/Base.lean:21:34: Unknown constant `IsAffineAddMonoid.toHasUniqueDiv`",
+   "error: Lean exited with code 1",
+   "Some required targets logged failures:",
+   "- Lib.General.LinearAlgebra.Base",
+   "error: build failed"
+  ]
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
+  "rh_instance.py": "7003b4ef6c96053bdffb4a04b181ddbf8c35df0415cc627329f54bafb0e3bd18"
+ },
+ "short": {
+  "dir": "<SHORT_B>",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "packages": [
+   {
+    "name": "mathlib",
+    "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "url": "https://github.com/leanprover-community/mathlib4"
+   },
+   {
+    "name": "plausible",
+    "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "url": "https://github.com/leanprover-community/plausible"
+   },
+   {
+    "name": "LeanSearchClient",
+    "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "url": "https://github.com/leanprover-community/LeanSearchClient"
+   },
+   {
+    "name": "importGraph",
+    "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "url": "https://github.com/leanprover-community/import-graph"
+   },
+   {
+    "name": "proofwidgets",
+    "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "url": "https://github.com/leanprover-community/ProofWidgets4"
+   },
+   {
+    "name": "aesop",
+    "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+    "url": "https://github.com/leanprover-community/aesop"
+   },
+   {
+    "name": "Qq",
+    "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "url": "https://github.com/leanprover-community/quote4"
+   },
+   {
+    "name": "batteries",
+    "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "url": "https://github.com/leanprover-community/batteries"
+   },
+   {
+    "name": "Cli",
+    "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "url": "https://github.com/leanprover/lean4-cli"
+   }
+  ],
+  "tree": {
+   "files": 818,
+   "sha256": "4b873ea9c443fc9dfb94018470e947981558db4a234883109ae027190297adf9"
+  },
+  "git_head": null,
+  "lake_manifest_sha256": "ff0cd80780246605d74442272ae33aaefd407a062ada68e9ccbb49904f341422"
+ },
+ "started": "2026-12-03T16:33:18Z",
+ "builds": {
+  "z0": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_z0_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_z0\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_z0_src\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.lean"
+   ],
+   "rc": 0,
+   "seconds": 21.1,
+   "source_sha256": "df672932018a87831a240e2ff669c675da31c75f924d871fba3d3f8a08ffb210",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_z0\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+   "olean_sha256": "6c9466d5db646d9d2da17fdfb6372313b6515369616def270a4d60786410e8ca"
+  },
+  "a": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_a_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_a\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_a_src\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.lean"
+   ],
+   "rc": 0,
+   "seconds": 22.0,
+   "source_sha256": "e1fc6a30404d0a2ededb9653a5a57c25f76085ce94f25f621982246843d13085",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_a\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+   "olean_sha256": "555b92ebb04001a1ddd2d88a7cee065c4a4f2fe921161bff6ce74508d73ff4e5"
+  },
+  "c": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_c_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_c\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_c_src\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.lean"
+   ],
+   "rc": 0,
+   "seconds": 20.1,
+   "source_sha256": "9d10696a982fdf01889b14f2e83a1e49dc182a58eeae07a3c806acacedcd7103",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_c\\Mathlib\\NumberTheory\\LSeries\\RiemannZeta.olean",
+   "olean_sha256": "e4e8193dc40743b21f2577df878993c7476b3984179cd256b90bfd5f5ecf9a91"
+  },
+  "k0": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_k0_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_k0\\KPlant.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_k0_src\\KPlant.lean"
+   ],
+   "rc": 0,
+   "seconds": 20.9,
+   "source_sha256": "3f428568ebc9295f7dd08c37c8df53591c9ea249da39eb84b78fb5a9b4954814",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_k0\\KPlant.olean",
+   "olean_sha256": "f6f8ac83c66eafc0f71e401f3f12fc964ff1547fac4d90e88ec8dc066c2c0940"
+  },
+  "b": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_b_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_b\\KPlant.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_b_src\\KPlant.lean"
+   ],
+   "rc": 0,
+   "seconds": 17.5,
+   "source_sha256": "d57a4f098835b4702cd55f53706cd24b3ce82ea2a456882a3f9771d2e1662eea",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_b\\KPlant.olean",
+   "olean_sha256": "4262534d3755ec276304283856e554a772305e76483997b9ed4575e7b9b79342"
+  },
+  "d": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_d_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_d\\KPlant.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_d_src\\KPlant.lean"
+   ],
+   "rc": 0,
+   "seconds": 17.0,
+   "source_sha256": "9a481f38c2ec46e9d13938c277c8db298ad23645fdbaf057c8632c2921e979a7",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_d\\KPlant.olean",
+   "olean_sha256": "1c0962db4dbe1d3009bd295d7e689258c9981cee6025836d568a6bee9d58a31a"
+  },
+  "e": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_e_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_e\\KPlant.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_e_src\\KPlant.lean"
+   ],
+   "rc": 0,
+   "seconds": 22.6,
+   "source_sha256": "08b48ea4f36ea5b755d522088867453e5468653b07e8a304b9df6d6b98f84684",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_e\\KPlant.olean",
+   "olean_sha256": "e5b3cf3fb8aaa8bdcf381dc5c6057dcd7c0e37e195a89f8ac87a4c058fa001f7"
+  },
+  "g": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "-Dpp.unicode.fun=true",
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-R",
+    "<RUN>\\plants_short_b\\work\\shadow_g_src",
+    "-o",
+    "<RUN>\\plants_short_b\\work\\shadow_g\\KPlant.olean",
+    "<RUN>\\plants_short_b\\work\\shadow_g_src\\KPlant.lean"
+   ],
+   "rc": 0,
+   "seconds": 19.8,
+   "source_sha256": "6357eeaf39e6c10b116108e6963eb71ad9d20acccab550b426011a71c190d270",
+   "tail": "",
+   "olean": "<RUN>\\plants_short_b\\work\\shadow_g\\KPlant.olean",
+   "olean_sha256": "75cfbcb231fe6095aefef886417c57e36511dd3220e5290b23102c5b00fd58da"
+  }
+ },
+ "plants": {
+  "f": {
+   "verdict": "SELF PASS (0 differing, 0 one-sided, equal walk counts)",
+   "caught": true,
+   "walked": [
+    5376,
+    5376
+   ]
+  },
+  "z0": {
+   "planted": {
+    "differing": [],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    5376,
+    5376
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "a": {
+   "planted": {
+    "differing": [
+     "RiemannHypothesis"
+    ],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    5376,
+    5376
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "c": {
+   "planted": {
+    "differing": [
+     "RiemannHypothesis"
+    ],
+    "only_a": [
+     "riemannZeta"
+    ],
+    "only_b": [
+     "riemannZetaK"
+    ]
+   },
+   "walked": [
+    5376,
+    5376
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "b": {
+   "planted": {
+    "differing": [],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    5386,
+    5386
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "d": {
+   "planted": {
+    "differing": [
+     "KPlant.instC"
+    ],
+    "only_a": [],
+    "only_b": [
+     "KPlant.hidden"
+    ]
+   },
+   "walked": [
+    5386,
+    5387
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "e": {
+   "planted": {
+    "differing": [
+     "KPlant.wrap"
+    ],
+    "only_a": [],
+    "only_b": [
+     "KPlant.viaImplicit"
+    ]
+   },
+   "walked": [
+    5386,
+    5387
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "g": {
+   "planted": {
+    "differing": [
+     "KPlant.S.mk",
+     "KPlant.S.rec"
+    ],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    5386,
+    5386
+   ],
+   "caught": true,
+   "fails": []
+  }
+ },
+ "kplant_crosses_r0": {
+  "r0_walked": 5376,
+  "kplant_walked": 5386,
+  "r0_names_not_in_kplant_walk": []
+ },
+ "all_caught": true,
+ "fails": [],
+ "finished": "2026-12-03T16:43:50Z"
+}

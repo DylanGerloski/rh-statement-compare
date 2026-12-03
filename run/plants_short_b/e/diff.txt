@@ -1,0 +1,18 @@
+=== KPlant.wrap
+--- a
+defn KPlant.wrap.{#0} : (Sort 0)
+  := ((And RiemannHypothesis) ((And (((Eq.{(succ 0)} Nat) (KPlant.C.k KPlant.instC)) (KPlant.C.k KPlant.instC))) ((And (Π[d] KPlant.S, (((Eq.{(succ 0)} KPlant.S) #0) #0))) (KPlant.g (((OfNat.ofNat.{0} Nat) 0) (instOfNatNat 0))))))
+  [safe]
++++ b
+defn KPlant.wrap.{#0} : (Sort 0)
+  := ((And RiemannHypothesis) ((And (((Eq.{(succ 0)} Nat) (KPlant.C.k KPlant.instC)) (KPlant.C.k KPlant.instC))) ((And (Π[d] KPlant.S, (((Eq.{(succ 0)} KPlant.S) #0) #0))) (KPlant.g KPlant.viaImplicit))))
+  [safe]
+
+=== KPlant.viaImplicit
+--- a
+(absent)
++++ b
+defn KPlant.viaImplicit.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 0) (instOfNatNat 0))
+  [safe]
+

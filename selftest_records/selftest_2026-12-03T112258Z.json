@@ -1,0 +1,258 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e"
+ },
+ "toolchains": [
+  "leanprover/lean4:v4.35.0",
+  "leanprover/lean4:v4.33.1"
+ ],
+ "started": "2026-12-03T11:20:48Z",
+ "builds": [
+  {
+   "dir": "<RUN>\\selftest\\work\\base_a",
+   "toolchain": "leanprover/lean4:v4.35.0",
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": "\u2714 [2/3] Built KToy (942ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "30f3b7744bf332c6c0116162ff986065e7618bcb440b7074879d0e129f90a219"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\base_b",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.3,
+   "tail": "\u2714 [2/3] Built KToy (1.2s)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "30f3b7744bf332c6c0116162ff986065e7618bcb440b7074879d0e129f90a219"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_a",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": "\u2714 [2/3] Built KToy (865ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "ea74a48382cfdb99d8af0459d68653146a6c935ad91331121f4ecea71eb82241"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_b",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.0,
+   "tail": "\u2714 [2/3] Built KToy (850ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "ce86d512b73ed5dd2a83146619c160f72360a1cb8e4b95322b36eb677065d103"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_c",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": "\u2714 [2/3] Built KToy (894ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "c0bd02741db5334160da2eab7f317f08abb1c2d8e19b7fc840e9a8e59eec70cb"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_d",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": "\u2714 [2/3] Built KToy (872ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "6a675ef8b3d573282b5fbc21eb6225651ff3692082e581da559c3e6b1b65bbea"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_e",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.0,
+   "tail": "\u2714 [2/3] Built KToy (829ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "d40f56b1adde4754ed5b430ff0b3ed2ac23cb12cccdf6524277886582571b2ae"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_g",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.0,
+   "tail": "\u2714 [2/3] Built KToy (841ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "b3d16943b95576a0ca0c6647dbb89b32747541c99d5ddef7cade2d5bf5d5568c"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_u",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": "\u2714 [2/3] Built KToy (901ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "00f87a18b8b63b399cfdec5fa1b52a81b95a9ba6cdd43349b3281d7532dcf880"
+  },
+  {
+   "dir": "<RUN>\\selftest\\work\\plant_v",
+   "toolchain": "leanprover/lean4:v4.33.1",
+   "rc": 0,
+   "seconds": 1.0,
+   "tail": "\u2714 [2/3] Built KToy (831ms)\nBuild completed successfully (3 jobs).\ninfo: KToy: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n",
+   "source_sha256": "090892baf4b950e8f511dd1a24c10670d6abf4c01754afd7bd7fb0988ab708e5"
+  }
+ ],
+ "plants": {
+  "f": {
+   "what": "self-compare, two separate exports",
+   "verdict": "SELF PASS (0 differing, 0 one-sided, equal walk counts)",
+   "caught": true
+  },
+  "a": {
+   "what": "a definition inside the closure changed (bound 2 -> 3)",
+   "planted": {
+    "differing": [
+     "Toy.bound"
+    ],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    72,
+    72
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "b": {
+   "what": "a definition outside the closure changed (unused 0 -> 1)",
+   "planted": {
+    "differing": [],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    72,
+    72
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "c": {
+   "what": "a closure constant renamed (bound -> bound2)",
+   "planted": {
+    "differing": [
+     "Toy.Stmt"
+    ],
+    "only_a": [
+     "Toy.bound"
+    ],
+    "only_b": [
+     "Toy.bound2"
+    ]
+   },
+   "walked": [
+    72,
+    72
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "d": {
+   "what": "a new definition reached only through a typeclass instance",
+   "planted": {
+    "differing": [
+     "Toy.instHalfNat"
+    ],
+    "only_a": [],
+    "only_b": [
+     "Toy.helperInst"
+    ]
+   },
+   "walked": [
+    72,
+    73
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "e": {
+   "what": "a new definition reached only through an implicit argument",
+   "planted": {
+    "differing": [
+     "Toy.Stmt"
+    ],
+    "only_a": [],
+    "only_b": [
+     "Toy.helperImpl"
+    ]
+   },
+   "walked": [
+    72,
+    73
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "g": {
+   "what": "a structure field's type changed (Pt.z Nat -> Bool)",
+   "planted": {
+    "differing": [
+     "Toy.Pt.mk",
+     "Toy.Pt.rec",
+     "Toy.Pt.z",
+     "Toy.Stmt"
+    ],
+    "only_a": [],
+    "only_b": [
+     "Bool",
+     "Bool.false",
+     "Bool.rec",
+     "Bool.true"
+    ]
+   },
+   "walked": [
+    72,
+    76
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "u": {
+   "what": "a universe parameter renamed in a closure def and a closure structure (idU.{u}, Box.{u} -> .{w}): type, value, ctor and recursor rules all renamed; the kernel sees no change (Sage #81609 item 2, #81616 item 2)",
+   "planted": {
+    "differing": [],
+    "only_a": [],
+    "only_b": []
+   },
+   "walked": [
+    72,
+    72
+   ],
+   "caught": true,
+   "fails": []
+  },
+  "v": {
+   "what": "a universe-polymorphic closure def's body changed under the same type (idU := a -> id a); must differ (Architect AMENDMENT 11h)",
+   "planted": {
+    "differing": [
+     "Toy.idU"
+    ],
+    "only_a": [],
+    "only_b": [
+     "id"
+    ]
+   },
+   "walked": [
+    72,
+    73
+   ],
+   "caught": true,
+   "fails": []
+  }
+ },
+ "reference_diff": {
+  "walked_a": 72,
+  "walked_b": 72,
+  "differing": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "githashes": [
+  "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+ ],
+ "two_toolchains": true,
+ "all_caught": true,
+ "fails": [],
+ "finished": "2026-12-03T11:22:58Z"
+}

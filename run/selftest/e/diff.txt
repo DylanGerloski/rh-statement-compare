@@ -1,0 +1,18 @@
+=== Toy.Stmt
+--- a
+defn Toy.Stmt.{#0} : (Sort 0)
+  := (Π[d] Toy.Pt, (Π[d] ((((LE.le.{0} Nat) instLENat) ((((((HAdd.hAdd.{0,0,0} Nat) Nat) Nat) ((instHAdd.{0} Nat) instAddNat)) (Toy.Pt.x #0)) (Toy.Pt.y #0))) Toy.bound), ((Or ((Toy.g (((OfNat.ofNat.{0} Nat) 1) (instOfNatNat 1))) #1)) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.y #1)) ((Toy.Half.half Nat) Toy.instHalfNat))) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.z #1)) ((Toy.idU.{(succ 0)} Nat) (Toy.Pt.z #1)))) (((Eq.{(succ 0)} Nat) ((Toy.Box.x.{0} Nat) ((Toy.Box.mk.{0} Nat) (Toy.Pt.z #1)))) (Toy.Pt.z #1)))))))
+  [safe]
++++ b
+defn Toy.Stmt.{#0} : (Sort 0)
+  := (Π[d] Toy.Pt, (Π[d] ((((LE.le.{0} Nat) instLENat) ((((((HAdd.hAdd.{0,0,0} Nat) Nat) Nat) ((instHAdd.{0} Nat) instAddNat)) (Toy.Pt.x #0)) (Toy.Pt.y #0))) Toy.bound), ((Or ((Toy.g Toy.helperImpl) #1)) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.y #1)) ((Toy.Half.half Nat) Toy.instHalfNat))) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.z #1)) ((Toy.idU.{(succ 0)} Nat) (Toy.Pt.z #1)))) (((Eq.{(succ 0)} Nat) ((Toy.Box.x.{0} Nat) ((Toy.Box.mk.{0} Nat) (Toy.Pt.z #1)))) (Toy.Pt.z #1)))))))
+  [safe]
+
+=== Toy.helperImpl
+--- a
+(absent)
++++ b
+defn Toy.helperImpl.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 1) (instOfNatNat 1))
+  [safe]
+

@@ -1,0 +1,18 @@
+=== Toy.instHalfNat
+--- a
+defn Toy.instHalfNat.{#0} : (Toy.Half Nat)
+  := ((Toy.Half.mk Nat) (((OfNat.ofNat.{0} Nat) 2) (instOfNatNat 2)))
+  [safe]
++++ b
+defn Toy.instHalfNat.{#0} : (Toy.Half Nat)
+  := ((Toy.Half.mk Nat) Toy.helperInst)
+  [safe]
+
+=== Toy.helperInst
+--- a
+(absent)
++++ b
+defn Toy.helperInst.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 2) (instOfNatNat 2))
+  [safe]
+

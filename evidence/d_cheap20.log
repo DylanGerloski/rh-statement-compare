@@ -1,0 +1,7 @@
+✖ [8706/8725] Building Lib.General.LinearAlgebra.Base (52s)
+trace: .> LEAN_PATH=<D>\grh-compact\.lake\packages\Cli\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\batteries\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\Qq\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\aesop\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\proofwidgets\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\importGraph\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\LeanSearchClient\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\plausible\.lake\build\lib\lean;<D>\grh-compact\.lake\packages\mathlib\.lake\build\lib\lean;<D>\grh-compact\.lake\build\lib\lean <ELAN>\toolchains\leanprover--lean4---v4.33.1\bin\lean.exe --tstack=400000 <D>\grh-compact\src\Lib\General\LinearAlgebra\Base.lean -o <D>\grh-compact\.lake\build\lib\lean\Lib\General\LinearAlgebra\Base.olean -i <D>\grh-compact\.lake\build\lib\lean\Lib\General\LinearAlgebra\Base.ilean -c <D>\grh-compact\.lake\build\ir\Lib\General\LinearAlgebra\Base.c --setup <D>\grh-compact\.lake\build\ir\Lib\General\LinearAlgebra\Base.setup.json --json
+error: src/Lib/General/LinearAlgebra/Base.lean:21:34: Unknown constant `IsAffineAddMonoid.toHasUniqueDiv`
+error: Lean exited with code 1
+Some required targets logged failures:
+- Lib.General.LinearAlgebra.Base
+error: build failed

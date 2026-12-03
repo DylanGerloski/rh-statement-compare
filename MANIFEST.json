@@ -1,0 +1,460 @@
+{
+ "label": "TRIAGE",
+ "format": "kcompare-package-1",
+ "built": "2026-12-03T17:54:00Z",
+ "run_started": "20261203T112048Z",
+ "tool_shas_at_run": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
+  "rh_instance.py": "7003b4ef6c96053bdffb4a04b181ddbf8c35df0415cc627329f54bafb0e3bd18"
+ },
+ "tool_shas_packaged": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
+  "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
+  "package.py": "78101bf0e0a53bc6a7f3991cac87a3f1025f555ec9170f7472618652ab59cb81",
+  "README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
+  "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
+  "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
+ },
+ "dropped": [],
+ "structural_holds": true,
+ "where_differences_lie": {
+  "compare_long_short_a": {
+   "attrib_json": true,
+   "structural_holds": true,
+   "counts": {
+    "differing@a": {
+     "mathlib": 693,
+     "core": 25
+    },
+    "differing@b": {
+     "mathlib": 693,
+     "core": 25
+    },
+    "only_a@a": {
+     "mathlib": 110,
+     "core": 28
+    },
+    "only_b@b": {
+     "mathlib": 171,
+     "core": 16
+    }
+   },
+   "exceptions": 0,
+   "packages": [
+    "core",
+    "mathlib"
+   ],
+   "sentence": "every difference in R0's closure lies in Mathlib at each side's manifest rev (0df444a360 against 56a005855e) or in Lean core at each side's toolchain (v4.33.1 against v4.35.0); none lies in either project's own modules."
+  },
+  "compare_long_short_b": {
+   "attrib_json": true,
+   "structural_holds": true,
+   "counts": {
+    "differing@a": {
+     "mathlib": 693,
+     "core": 25
+    },
+    "differing@b": {
+     "mathlib": 693,
+     "core": 25
+    },
+    "only_a@a": {
+     "mathlib": 110,
+     "core": 28
+    },
+    "only_b@b": {
+     "mathlib": 171,
+     "core": 16
+    }
+   },
+   "exceptions": 0,
+   "packages": [
+    "core",
+    "mathlib"
+   ],
+   "sentence": "every difference in R0's closure lies in Mathlib at each side's manifest rev (0df444a360 against 56a005855e) or in Lean core at each side's toolchain (v4.33.1 against v4.35.0); none lies in either project's own modules."
+  },
+  "compare_short_b_short_a": {
+   "attrib_json": false,
+   "structural_holds": true,
+   "sentence": "identical as the KERNEL reads them over the closure of Mathlib's RiemannHypothesis; no grh or grh-compact module is in it"
+  }
+ },
+ "line_endings": {
+  "LONG": {
+   "built_from": "LF",
+   "files": {
+    "lf": 4
+   }
+  },
+  "SHORT_A": {
+   "built_from": "CRLF",
+   "files": {
+    "crlf": 800
+   }
+  },
+  "SHORT_B": {
+   "built_from": "CRLF",
+   "files": {
+    "crlf": 808
+   }
+  }
+ },
+ "pin_checks": {
+  "rule": "Architect AMENDMENT 11p",
+  "trees": {
+   "SHORT_A": {
+    "pin_file": "shorta_pin.json",
+    "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "unit": "grh-compact",
+    "n_git": 807,
+    "n_disk": 808,
+    "verdict_lf": "DIFFERS",
+    "only_on_disk": [
+     {
+      "file": "scripts/J2UsedDump.lean",
+      "lean_lib": null
+     }
+    ],
+    "only_in_git": [],
+    "differ_after_crlf_to_lf": [],
+    "lean_libs": [
+     {
+      "name": "Lib",
+      "srcDir": "src",
+      "roots": [
+       "Lib"
+      ],
+      "globs": [
+       "Lib.+"
+      ]
+     },
+     {
+      "name": "New",
+      "srcDir": "src",
+      "roots": [
+       "New"
+      ],
+      "globs": [
+       "New.+"
+      ]
+     },
+     {
+      "name": "Main",
+      "srcDir": "src",
+      "roots": [
+       "Statements",
+       "Main"
+      ],
+      "globs": []
+     },
+     {
+      "name": "Challenge",
+      "srcDir": "..",
+      "roots": [
+       "Challenge"
+      ],
+      "globs": []
+     }
+    ],
+    "holds": true
+   },
+   "SHORT_B": {
+    "pin_file": "shortb_pin.json",
+    "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "unit": "grh",
+    "n_git": 818,
+    "n_disk": 818,
+    "verdict_lf": "EQUAL",
+    "only_on_disk": [],
+    "only_in_git": [],
+    "differ_after_crlf_to_lf": [],
+    "lean_libs": [
+     {
+      "name": "Lib",
+      "srcDir": "src",
+      "roots": [
+       "Lib"
+      ],
+      "globs": [
+       "Lib.+"
+      ]
+     },
+     {
+      "name": "New",
+      "srcDir": "src",
+      "roots": [
+       "New"
+      ],
+      "globs": [
+       "New.+"
+      ]
+     },
+     {
+      "name": "Main",
+      "srcDir": "src",
+      "roots": [
+       "Statements",
+       "Main"
+      ],
+      "globs": []
+     },
+     {
+      "name": "Challenge",
+      "srcDir": "..",
+      "roots": [
+       "Challenge"
+      ],
+      "globs": []
+     }
+    ],
+    "holds": true
+   }
+  },
+  "missing": [],
+  "fails": [],
+  "holds": true
+ },
+ "stages": {
+  "toy_selftest": 0,
+  "rh_plants_short_a": {
+   "fails": []
+  },
+  "long_iia": {},
+  "long_evidence": {},
+  "rootcheck_long": {
+   "byte_equal": true
+  },
+  "rootcheck_short_a": {
+   "byte_equal": true
+  },
+  "self_long": 0,
+  "compare_long_short_a": 0,
+  "rh_plants_short_b": {
+   "fails": []
+  },
+  "long_tree": {},
+  "rootcheck_short_b": {
+   "byte_equal": true
+  },
+  "compare_long_short_b": 0,
+  "compare_short_b_short_a": 0
+ },
+ "files": {
+  "checks/d_names.json": "cf01ffb8d4d0dc3ce771b0fbe6a99bd59ecde761e8efc0020796c304ab4829c2",
+  "checks/structural.json": "02ab5cf2a975d33738d9dd3f2da7eccea019070d4d467a0a6d4df85d5ea2f483",
+  "evidence/d_cheap20.log": "81f4ad20af05d511a93254df74c3625528b0afefd20bfa4987d3b1217e55c368",
+  "evidence/d_summary.json": "c4347e541497197d5436961f36b5c546a8a371f7e2f99d554d5b2845d20845a3",
+  "evidence/iia_head_base.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
+  "evidence/iia_head_restored.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
+  "evidence/long_census.json": "39404f728ed702f1c916cf9610cb81b190035d1cf7eb0013be3ac78edee325a4",
+  "evidence/long_census_plants.json": "69ef758e3ac4e85fb30ded2191c7f66ea922d28fe6a8c611409fcf08084eb851",
+  "evidence/long_iia_summary.json": "e0630ac45a9ea23ebae0e8c86e206b422ff803795fdea05558719e2ed472575f",
+  "evidence/shorta_pin.json": "ac976f230bdb8d23723066843f0b0419795cce9726bff1bad5feb549b74285ba",
+  "evidence/shortb_pin.json": "71088fa521764f0099c0b6f51c112eda222b8b35988d24f39dd0ba69a345da78",
+  "pins.json": "84901c2d91e30c69f22592dba0027730fc1c09eebfae73e35f7e4316d5cbd647",
+  "plants/plants_short_a/work/shadow_a_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "71dc2b765ff744e57276035816c0d474c79f4b8b9e32a629fee4c3bd16e320a1",
+  "plants/plants_short_a/work/shadow_b_src/KPlant.lean": "c8cb24f9787595e7cd704043b101472614396981ca90755d4e69069e69a98457",
+  "plants/plants_short_a/work/shadow_c_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "890b5b8f6f700f8c13017d315cb4c519fb0b62df955efcb264543b1b70a8ffbe",
+  "plants/plants_short_a/work/shadow_d_src/KPlant.lean": "1b180d95f54d9be4fa315ef3f074cc1252c855444ed18ade8c788698bc78ed97",
+  "plants/plants_short_a/work/shadow_e_src/KPlant.lean": "0c0c832364ea06546e8fbe9df95c05ad74e0ea4d29faed74a3583aa72485d527",
+  "plants/plants_short_a/work/shadow_g_src/KPlant.lean": "79b947791d2d05e814df0d63ef21fc50f2ee589ae221a39bf8380d24539b23aa",
+  "plants/plants_short_a/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
+  "plants/plants_short_a/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
+  "plants/plants_short_b/work/shadow_a_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "71dc2b765ff744e57276035816c0d474c79f4b8b9e32a629fee4c3bd16e320a1",
+  "plants/plants_short_b/work/shadow_b_src/KPlant.lean": "c8cb24f9787595e7cd704043b101472614396981ca90755d4e69069e69a98457",
+  "plants/plants_short_b/work/shadow_c_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "890b5b8f6f700f8c13017d315cb4c519fb0b62df955efcb264543b1b70a8ffbe",
+  "plants/plants_short_b/work/shadow_d_src/KPlant.lean": "1b180d95f54d9be4fa315ef3f074cc1252c855444ed18ade8c788698bc78ed97",
+  "plants/plants_short_b/work/shadow_e_src/KPlant.lean": "0c0c832364ea06546e8fbe9df95c05ad74e0ea4d29faed74a3583aa72485d527",
+  "plants/plants_short_b/work/shadow_g_src/KPlant.lean": "79b947791d2d05e814df0d63ef21fc50f2ee589ae221a39bf8380d24539b23aa",
+  "plants/plants_short_b/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
+  "plants/plants_short_b/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
+  "README.md": "716d647bc77aef34208b0b6be8bdad58577fc8275b8440bf84d8af04d39186e4",
+  "RERUN.md": "ceef38971d9e87ef8621f95c7e207546f8a52d2beeb32ed0d69f8fddba5de4fa",
+  "run/all.json": "a8d901e788129a7e1560330e61fa92454a515211aaeeabf40d4144fc5bf21f57",
+  "run/compare_long_short_a/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/compare_long_short_a/attrib/a.modules.tsv": "32cc4aa4ec42483ddb3d7a72a67aa91378fb0184f0f7a0999126ca6e591c8522",
+  "run/compare_long_short_a/attrib/a.names.txt": "af167b32f08b08e51a48f08410f93895b5324072b0e8c765225b5257c5c99204",
+  "run/compare_long_short_a/attrib/b.modules.tsv": "4c79879fdc93cccfc7e46f2bda1e542ce405d1ee22a43c371a9bcdf5200dd841",
+  "run/compare_long_short_a/attrib/b.names.txt": "de85ea46673a339575a617dca7fde06efc2d1ef3cab864c438bb2ef1f1a06224",
+  "run/compare_long_short_a/attrib.json": "b0f9fb52f693887051fa7bd943d70aa4fa301f14c44751e9fee2a84b500064a7",
+  "run/compare_long_short_a/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/compare_long_short_a/diff.json": "7e86a2f5938999ef5bd8bbe167e229b56fefbdb8c6dbcae0d89af59a22ff8a0d",
+  "run/compare_long_short_a/diff.txt": "9f5be2b2430108fbe230c064637e809480ef41240fc81f680eb93b11f87b5e1b",
+  "run/compare_long_short_a/manifest.json": "be8e4e5b6fc4ebcfc1a489b9f83152511e835eead859cb883f3cf5461ef624c4",
+  "run/compare_long_short_b/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/compare_long_short_b/attrib/a.modules.tsv": "32cc4aa4ec42483ddb3d7a72a67aa91378fb0184f0f7a0999126ca6e591c8522",
+  "run/compare_long_short_b/attrib/a.names.txt": "af167b32f08b08e51a48f08410f93895b5324072b0e8c765225b5257c5c99204",
+  "run/compare_long_short_b/attrib/b.modules.tsv": "780e27d034eb6ec7c95fef34d929f12552670fbff69aabd1f81bd62bb51cd6e5",
+  "run/compare_long_short_b/attrib/b.names.txt": "de85ea46673a339575a617dca7fde06efc2d1ef3cab864c438bb2ef1f1a06224",
+  "run/compare_long_short_b/attrib.json": "e072e236ebc29d7dc9d967128dfe590421a803b1db196aed023f38c1430dd638",
+  "run/compare_long_short_b/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/compare_long_short_b/diff.json": "7e86a2f5938999ef5bd8bbe167e229b56fefbdb8c6dbcae0d89af59a22ff8a0d",
+  "run/compare_long_short_b/diff.txt": "9f5be2b2430108fbe230c064637e809480ef41240fc81f680eb93b11f87b5e1b",
+  "run/compare_long_short_b/manifest.json": "398bacc10208a06c59339d26d8b6daa398379bb239517c4c97651f864f12c18c",
+  "run/compare_short_b_short_a/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/compare_short_b_short_a/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/compare_short_b_short_a/diff.json": "0396bc17c76aaf672029fb04bd18a1092419a0a043054ec2bab758cb8594b23c",
+  "run/compare_short_b_short_a/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/compare_short_b_short_a/manifest.json": "77902c4b9a46dc29b691607f3f1413a10f4fc857cb3bf31ea7e537b378af16b0",
+  "run/plants_short_a/a/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/a/b.hashes.tsv": "a9b77a2cb463aed3109d99fa8d6ff8d59438660be664c65633ade872294fdc97",
+  "run/plants_short_a/a/diff.json": "faa9e6f433bb20d093bd3481de1ad3886bca5b69deffee1bc70bc3b62fb6b64d",
+  "run/plants_short_a/a/diff.txt": "bbf9072e1e111fbc47bd69a0d93d02ae8f557166e0bb35b6b47cb6d2f7aa7f0a",
+  "run/plants_short_a/a/manifest.json": "4185f6c4298f74263f852d64939ce10bfb5e088487d26b64a68773ef851333c4",
+  "run/plants_short_a/b/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_a/b/b.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_a/b/diff.json": "d7e4cc55be53dd6f701dc3162f61568ec283e07b5e2669ceee19792b9b86d519",
+  "run/plants_short_a/b/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_a/b/manifest.json": "5ee27c8577dc4dad436b399f1fb289ca754b27118d7ad28ab76ea42c7b90fed1",
+  "run/plants_short_a/c/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/c/b.hashes.tsv": "80e20b48f7af1145ccbbb15ad653b8647425a15ce4534989f9e05a830f67ed61",
+  "run/plants_short_a/c/diff.json": "52317857d626b89732891268094d453390ecdddeb170aabbfd95a201697ea198",
+  "run/plants_short_a/c/diff.txt": "bae6d07416e52cea5e288abb7a90e312b229c3ee13dc41b37c1dc2b726190537",
+  "run/plants_short_a/c/manifest.json": "ae217956eafb655c10fdd119ed13bfc21ef17c50723a3fabe24e8ca07cb90981",
+  "run/plants_short_a/d/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_a/d/b.hashes.tsv": "fd26a16b004a68bed1d1a65558f0d27eebe197cbafa777fad225b9ef461a59b7",
+  "run/plants_short_a/d/diff.json": "0316f15d9849eeda7af5c91859c0446265eefdf8662fcf574e7d584970396d3e",
+  "run/plants_short_a/d/diff.txt": "2802a07f257439c1dca626443a369a3d74c8256016441ed69261ef1066bc74ea",
+  "run/plants_short_a/d/manifest.json": "cf9d8630520e27900a49778b48d7cdc136d04bc5804c1cce76d96dc99780e8e7",
+  "run/plants_short_a/e/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_a/e/b.hashes.tsv": "a74ce23299d562b7dabc0f14242ae3329ad6c13eb957cf5db888804272c63d4c",
+  "run/plants_short_a/e/diff.json": "798540bfe22d7d3ee3dfc4c90f801587eadb4afacfa3bb518c40eec867289a88",
+  "run/plants_short_a/e/diff.txt": "3542fc5d74bb0fc2ad595ddbce51b9bebe96f1b55a2b879d284989966fa88010",
+  "run/plants_short_a/e/manifest.json": "c36ed1c16684ed26417e67bb64ecd5edb6926cf338b46ee44f57984bfaa8c1cd",
+  "run/plants_short_a/f/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/f/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/f/diff.json": "0396bc17c76aaf672029fb04bd18a1092419a0a043054ec2bab758cb8594b23c",
+  "run/plants_short_a/f/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_a/f/manifest.json": "73157099dac1daa2d07a17dff7b94979b23fdf4e19291634b58c1531a1b5f58a",
+  "run/plants_short_a/g/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_a/g/b.hashes.tsv": "17bad3189f13b84c5c4ec6d976832ca9ceb61dd76cee7e7040d27af136d2009f",
+  "run/plants_short_a/g/diff.json": "467569480db602a97197f599e2bbd3772ecb2cc50c769b5e83edc52b69bc6281",
+  "run/plants_short_a/g/diff.txt": "daccc6592dc873a7c66ad4e8ff57329e529b53c7e70a722f01a339398cbeeadf",
+  "run/plants_short_a/g/manifest.json": "922410968579014902edfb3a3d076977fc93fcea2c778d852b4eca8af1323d05",
+  "run/plants_short_a/rh_plants.json": "c27ab5c438cf71414413dac9b118ea0cd6979030b8e744f374a5cfa6444594a8",
+  "run/plants_short_a/z0/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/z0/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_a/z0/diff.json": "0396bc17c76aaf672029fb04bd18a1092419a0a043054ec2bab758cb8594b23c",
+  "run/plants_short_a/z0/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_a/z0/manifest.json": "601f24eedef2a8376bc40a6ea2662cbc639a094db04fb338eeb3139a0ad940c9",
+  "run/plants_short_b/a/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/a/b.hashes.tsv": "a9b77a2cb463aed3109d99fa8d6ff8d59438660be664c65633ade872294fdc97",
+  "run/plants_short_b/a/diff.json": "faa9e6f433bb20d093bd3481de1ad3886bca5b69deffee1bc70bc3b62fb6b64d",
+  "run/plants_short_b/a/diff.txt": "bbf9072e1e111fbc47bd69a0d93d02ae8f557166e0bb35b6b47cb6d2f7aa7f0a",
+  "run/plants_short_b/a/manifest.json": "0e2ce6ae77974b2789a5c669b8414e45335bea68f5e80d46b53d4a94331ad259",
+  "run/plants_short_b/b/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_b/b/b.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_b/b/diff.json": "d7e4cc55be53dd6f701dc3162f61568ec283e07b5e2669ceee19792b9b86d519",
+  "run/plants_short_b/b/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_b/b/manifest.json": "f9ed8e8f7b9075064781ecce822fa4baf421ad360e805ffeb5fd8036e32e8733",
+  "run/plants_short_b/c/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/c/b.hashes.tsv": "80e20b48f7af1145ccbbb15ad653b8647425a15ce4534989f9e05a830f67ed61",
+  "run/plants_short_b/c/diff.json": "52317857d626b89732891268094d453390ecdddeb170aabbfd95a201697ea198",
+  "run/plants_short_b/c/diff.txt": "bae6d07416e52cea5e288abb7a90e312b229c3ee13dc41b37c1dc2b726190537",
+  "run/plants_short_b/c/manifest.json": "0ec870b9aed271508e089832f27b53a3773ae29a1f426ae7f2decb9235582097",
+  "run/plants_short_b/d/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_b/d/b.hashes.tsv": "fd26a16b004a68bed1d1a65558f0d27eebe197cbafa777fad225b9ef461a59b7",
+  "run/plants_short_b/d/diff.json": "0316f15d9849eeda7af5c91859c0446265eefdf8662fcf574e7d584970396d3e",
+  "run/plants_short_b/d/diff.txt": "2802a07f257439c1dca626443a369a3d74c8256016441ed69261ef1066bc74ea",
+  "run/plants_short_b/d/manifest.json": "86fbb95932f210d23e9177f8b6284855d0269d289d405068a500e4995a74d038",
+  "run/plants_short_b/e/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_b/e/b.hashes.tsv": "a74ce23299d562b7dabc0f14242ae3329ad6c13eb957cf5db888804272c63d4c",
+  "run/plants_short_b/e/diff.json": "798540bfe22d7d3ee3dfc4c90f801587eadb4afacfa3bb518c40eec867289a88",
+  "run/plants_short_b/e/diff.txt": "3542fc5d74bb0fc2ad595ddbce51b9bebe96f1b55a2b879d284989966fa88010",
+  "run/plants_short_b/e/manifest.json": "0d888f3edc9ea76027549b50bd3c38c2bc4da039e4e6bf25bb524737a27250ea",
+  "run/plants_short_b/f/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/f/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/f/diff.json": "0396bc17c76aaf672029fb04bd18a1092419a0a043054ec2bab758cb8594b23c",
+  "run/plants_short_b/f/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_b/f/manifest.json": "ba216ee9c5344444155e8e71b864e86cb6459f0779eeae8a720c7c6760f02ae3",
+  "run/plants_short_b/g/a.hashes.tsv": "f6c66d72ae23f67e0c094bcb9fe94d0143e10894c42a05f15989232fb46a9eb3",
+  "run/plants_short_b/g/b.hashes.tsv": "17bad3189f13b84c5c4ec6d976832ca9ceb61dd76cee7e7040d27af136d2009f",
+  "run/plants_short_b/g/diff.json": "467569480db602a97197f599e2bbd3772ecb2cc50c769b5e83edc52b69bc6281",
+  "run/plants_short_b/g/diff.txt": "daccc6592dc873a7c66ad4e8ff57329e529b53c7e70a722f01a339398cbeeadf",
+  "run/plants_short_b/g/manifest.json": "6892a6e486ed8bd644879d107acc5ba1f9cc1d4ae14f8cda9a1a9efd98ffc528",
+  "run/plants_short_b/rh_plants.json": "ea485f7a426ae5fcd73aeaa1eeb37ac5c713f8d9b64977726d04c8dcc28706a3",
+  "run/plants_short_b/z0/a.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/z0/b.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/plants_short_b/z0/diff.json": "0396bc17c76aaf672029fb04bd18a1092419a0a043054ec2bab758cb8594b23c",
+  "run/plants_short_b/z0/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/plants_short_b/z0/manifest.json": "f7af62c85a0e1caf6085794dd6ddcf2dbb70fcc83eae36a57b7ebd28b53d1b7e",
+  "run/rootcheck_long/r0.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/rootcheck_long/rootcheck.json": "e9002f7efffe598f9d20e4eb6c097557e14f159817a2fff51030b4b6d690e2a9",
+  "run/rootcheck_long/top.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/rootcheck_short_a/r0.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/rootcheck_short_a/rootcheck.json": "daf8fa411a9c9b1a6a9d4adeb6e8921824f1ca84ad6ba8e4dc5e4b4cd3777e08",
+  "run/rootcheck_short_a/top.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/rootcheck_short_b/r0.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/rootcheck_short_b/rootcheck.json": "51a7fc3bbac0ee9f0294fdbb33d55203b53f4bcd2658971271bc3bc812d4a564",
+  "run/rootcheck_short_b/top.hashes.tsv": "d9dfa2fd87e070687e428510bbd2fe3abdf1e0902df5b6d4f9c9fad2e05acf49",
+  "run/self_long/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/self_long/b.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
+  "run/self_long/diff.json": "abffe1ddb6a79e5ac1ccb8b609c4172c59c965af9e123271147d08db6caa9186",
+  "run/self_long/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/self_long/manifest.json": "dd3f01e5a65dd75e61b6c03f18c6a4d2750923ccf7cd5cb3204f5243e4b665bb",
+  "run/selftest/a/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/a/b.hashes.tsv": "acc068dedc2642cc6142711f411609d13b7e7a5a747f82360b20f06eb16b49b9",
+  "run/selftest/a/diff.json": "71ad08a03bf605d4a1a9505e7b140a97e1c9aefbafa8463357cea8dca22234e0",
+  "run/selftest/a/diff.txt": "633db21631eb8001666a245a5400367ca78b4a6dbe367cda1d613efff5bb0ec5",
+  "run/selftest/a/manifest.json": "9e464ad2525deb40f90540d8ecdd6a9c664f7d76dfcc34a9ba8cccc8980f1c1d",
+  "run/selftest/b/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/b/b.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/b/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
+  "run/selftest/b/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/selftest/b/manifest.json": "feabfba48f8797a4e78848e4fb090c25d95ac8f64b3a2cce7a7e26d4720e8ec5",
+  "run/selftest/c/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/c/b.hashes.tsv": "2e044d98a860ea3f474a68672d90b6228f55599fc533263c07ea8bd2ba13253f",
+  "run/selftest/c/diff.json": "83d74fc7d7e3d62c9652cba5f9d38a12b0f26132f5df2da1af2fb6ad70a1fe1b",
+  "run/selftest/c/diff.txt": "3a7356f00cd608835294deae2e1b3370cdd3d29fba47c3d0df106397fedadad5",
+  "run/selftest/c/manifest.json": "9a2b673fce6db1dcda4ca7e83b22c055f13eebc6f8b0c06cc031d8a1412f9781",
+  "run/selftest/d/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/d/b.hashes.tsv": "5586edc947fae871423ac36d830ae3efb3a4f4e5a26b6033b0ad60679aa5325a",
+  "run/selftest/d/diff.json": "41a11f7acb2b5918f5cf27b52795ac5d0aeee8a4fee88badf1c8bb6d8b959c07",
+  "run/selftest/d/diff.txt": "b71dbf55b9aee40d54530ed8c21956a2cf7debb72552368ae5ad47f9d9b80ce7",
+  "run/selftest/d/manifest.json": "4a0d927c81be661cfa5c419630cee5a46aee0a20b8e5ff9c8a87f25cc3674ed9",
+  "run/selftest/e/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/e/b.hashes.tsv": "8fde4725e65998aed785c38d84305049c4c7f56f07de55c8745dff458bd582c3",
+  "run/selftest/e/diff.json": "fc94cc0acc48d67219f87f02cc6320536983ba6cd3c8d76dfa3db28042b4eaaa",
+  "run/selftest/e/diff.txt": "b641afd6853ab0d2c018ceb52b5fb12135f64615b73a8a8a790071b61a7f6bf4",
+  "run/selftest/e/manifest.json": "3cda7bde4ba14a0ae77175f6c111ce565f3c065b2263c0987d1b39fa7dc21fd5",
+  "run/selftest/f/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/f/b.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/f/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
+  "run/selftest/f/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/selftest/f/manifest.json": "d2ab9f29cc9ffb9ad9bddccd513f48707967e5155e8a1062ea1a774de0ae83ca",
+  "run/selftest/g/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/g/b.hashes.tsv": "d9a508bcd27254b1e755449fe1f9a2ce4b3ad3f138b48deeb8967ae461980b17",
+  "run/selftest/g/diff.json": "b26afa9eee7b85f262d94f521d5ec3e190235321c6194f211210db60e14cc298",
+  "run/selftest/g/diff.txt": "8489b11e2c672bef9c680ac8ef881692bde23d71589fc0a8791d11b895f2a184",
+  "run/selftest/g/manifest.json": "7eb5a4a21e7f81a22e4e2cf8b03e3b04685e0c05aa1c382ee98d580a9d6d3f49",
+  "run/selftest/ref/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/ref/b.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/ref/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
+  "run/selftest/ref/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/selftest/ref/manifest.json": "9649db6802810c33f41c32ca97f462cac878d9746f64a8162bed4e1704cae78f",
+  "run/selftest/selftest.json": "1c8da932f4c03b6c9c2f578eda0ddf92f606d921240d3b594cdd30f788400857",
+  "run/selftest/u/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/u/b.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/u/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
+  "run/selftest/u/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run/selftest/u/manifest.json": "b10ad7acd26cbcf2683e7b9a1fe5f2bc4a4e2e2aeccdb5dcbb543d9bbd6e0738",
+  "run/selftest/v/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
+  "run/selftest/v/b.hashes.tsv": "cf45ed1ff8822a342654c90156ae711eaf2ce8fa93f78bc2eac83029e50dfc2e",
+  "run/selftest/v/diff.json": "214f08d8022deaa8e559459a1d853b5a2f75bb473124770f351ec4b08d17ab74",
+  "run/selftest/v/diff.txt": "54a8687d4da55f8ada7601bc510906b8cf96c401ed8496588d86ab423e661047",
+  "run/selftest/v/manifest.json": "38f75a60e8f0b1c70b8dcd229678e0790dd8d480f633049d30e8c9b886b95ed2",
+  "selftest_records/selftest_2026-12-03T105706Z.json": "e577d25cb44acc663802276ce8025729191a9580d04ccf372ea8b992864538b6",
+  "selftest_records/selftest_2026-12-03T110658Z.json": "2ed24eafa377b7856d1fd43d614f23dc0590111f01608885f84a10dc647019fc",
+  "selftest_records/selftest_2026-12-03T112258Z.json": "1c8da932f4c03b6c9c2f578eda0ddf92f606d921240d3b594cdd30f788400857",
+  "tool/attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77",
+  "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
+  "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
+  "tool/package.py": "78101bf0e0a53bc6a7f3991cac87a3f1025f555ec9170f7472618652ab59cb81",
+  "tool/README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
+  "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
+ }
+}

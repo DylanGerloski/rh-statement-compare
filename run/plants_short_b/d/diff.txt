@@ -1,0 +1,18 @@
+=== KPlant.instC
+--- a
+defn KPlant.instC.{#0} : KPlant.C
+  := (KPlant.C.mk (((OfNat.ofNat.{0} Nat) 0) (instOfNatNat 0)))
+  [safe]
++++ b
+defn KPlant.instC.{#0} : KPlant.C
+  := (KPlant.C.mk KPlant.hidden)
+  [safe]
+
+=== KPlant.hidden
+--- a
+(absent)
++++ b
+defn KPlant.hidden.{#0} : Nat
+  := (((OfNat.ofNat.{0} Nat) 0) (instOfNatNat 0))
+  [safe]
+

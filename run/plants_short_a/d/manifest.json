@@ -1,0 +1,489 @@
+{
+ "label": "TRIAGE",
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e"
+ },
+ "started": "2026-12-03T11:29:33Z",
+ "a": {
+  "pins": {
+   "dir": "<SHORT_A>",
+   "lean_toolchain": "leanprover/lean4:v4.35.0",
+   "packages": [
+    {
+     "name": "mathlib",
+     "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+     "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+     "name": "plausible",
+     "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+     "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+     "name": "LeanSearchClient",
+     "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+     "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+     "name": "importGraph",
+     "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+     "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+     "name": "proofwidgets",
+     "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+     "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+     "name": "aesop",
+     "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+     "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+     "name": "Qq",
+     "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+     "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+     "name": "batteries",
+     "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+     "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+     "name": "Cli",
+     "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+     "url": "https://github.com/leanprover/lean4-cli"
+    }
+   ],
+   "tree": {
+    "files": 808,
+    "sha256": "41137a5dcb7005e028e7cbc56f44cc711ddefaf9cce30bb7e29103d69e98e5a5"
+   },
+   "git_head": null,
+   "lake_manifest_sha256": "ff0cd80780246605d74442272ae33aaefd407a062ada68e9ccbb49904f341422"
+  },
+  "decl": "KPlant.wrap",
+  "shadow": [
+   "<RUN>\\plants_short_a\\work\\shadow_k0"
+  ],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\plants_short_a\\d\\a.export.tsv",
+    "--import",
+    "KPlant",
+    "--root",
+    "KPlant.wrap",
+    "--shadow",
+    "<RUN>\\plants_short_a\\work\\shadow_k0"
+   ],
+   "cwd": "<SHORT_A>",
+   "rc": 0,
+   "seconds": 19.2,
+   "stdout_tail": "kexport: walked 5386 constants, 168921 nodes, 2104 proof-only, out <RUN>\\plants_short_a\\d\\a.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\plants_short_a\\d\\a.export.tsv",
+   "shadow": [
+    "<RUN>\\plants_short_a\\work\\shadow_k0"
+   ],
+   "overlay": {},
+   "out_sha256": "4a2ce396c7b62e33fab0d271ea6fb5bf14190afcfdfb5ff014264b927e885188"
+  },
+  "lean_githash": [
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+   ],
+   [
+    "lean_version",
+    "4.35.0"
+   ],
+   [
+    "search_path",
+    "<RUN>\\plants_short_a\\work\\shadow_k0"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "import",
+    "KPlant <RUN>\\plants_short_a\\work\\shadow_k0\\KPlant.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "3337"
+   ],
+   [
+    "package",
+    "mathlib manifest_rev=56a005855ea17e0b0958f73ec801ae140b0a1679 checked_out=56a005855ea17e0b0958f73ec801ae140b0a1679"
+   ],
+   [
+    "package",
+    "plausible manifest_rev=dfa4f38190d07c37e315953e08b90fe2d95b3c24 checked_out=dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+   ],
+   [
+    "package",
+    "LeanSearchClient manifest_rev=d6b4c7be5be75ec4917c873ac50c756dc1436372 checked_out=d6b4c7be5be75ec4917c873ac50c756dc1436372"
+   ],
+   [
+    "package",
+    "importGraph manifest_rev=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93 checked_out=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+   ],
+   [
+    "package",
+    "proofwidgets manifest_rev=df72b022e558978a1c50264cfc4d7fec86fa8e04 checked_out=df72b022e558978a1c50264cfc4d7fec86fa8e04"
+   ],
+   [
+    "package",
+    "aesop manifest_rev=4a174c490d8707121c4a9290800489f105d85e07 checked_out=4a174c490d8707121c4a9290800489f105d85e07"
+   ],
+   [
+    "package",
+    "Qq manifest_rev=dce0ad79c486cb1fb504af04f953c3466b0c6db8 checked_out=dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+   ],
+   [
+    "package",
+    "batteries manifest_rev=66e469188fe07963e5cf666c7d4433f45b8131c5 checked_out=66e469188fe07963e5cf666c7d4433f45b8131c5"
+   ],
+   [
+    "package",
+    "Cli manifest_rev=c24fe6078c630e89b489bffe59b3e20ac30d12c8 checked_out=c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "KPlant.wrap"
+   ],
+   [
+    "root_kind",
+    "defn"
+   ],
+   [
+    "root_type_head",
+    "(not a constant)"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "KPlant"
+   ]
+  ],
+  "counts": {
+   "walked": 5386,
+   "nodes": 168921,
+   "proof_only": 2104
+  },
+  "table_sha256": "5232c04f197682b3401e8a4762e1a9676d05f7c7197ca9ff534007ee984b96f6"
+ },
+ "b": {
+  "pins": {
+   "dir": "<SHORT_A>",
+   "lean_toolchain": "leanprover/lean4:v4.35.0",
+   "packages": [
+    {
+     "name": "mathlib",
+     "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+     "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+     "name": "plausible",
+     "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+     "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+     "name": "LeanSearchClient",
+     "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+     "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+     "name": "importGraph",
+     "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+     "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+     "name": "proofwidgets",
+     "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+     "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+     "name": "aesop",
+     "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+     "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+     "name": "Qq",
+     "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+     "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+     "name": "batteries",
+     "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+     "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+     "name": "Cli",
+     "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+     "url": "https://github.com/leanprover/lean4-cli"
+    }
+   ],
+   "tree": {
+    "files": 808,
+    "sha256": "41137a5dcb7005e028e7cbc56f44cc711ddefaf9cce30bb7e29103d69e98e5a5"
+   },
+   "git_head": null,
+   "lake_manifest_sha256": "ff0cd80780246605d74442272ae33aaefd407a062ada68e9ccbb49904f341422"
+  },
+  "decl": "KPlant.wrap",
+  "shadow": [
+   "<RUN>\\plants_short_a\\work\\shadow_d"
+  ],
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\plants_short_a\\d\\b.export.tsv",
+    "--import",
+    "KPlant",
+    "--root",
+    "KPlant.wrap",
+    "--shadow",
+    "<RUN>\\plants_short_a\\work\\shadow_d"
+   ],
+   "cwd": "<SHORT_A>",
+   "rc": 0,
+   "seconds": 19.6,
+   "stdout_tail": "kexport: walked 5387 constants, 168922 nodes, 2104 proof-only, out <RUN>\\plants_short_a\\d\\b.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\plants_short_a\\d\\b.export.tsv",
+   "shadow": [
+    "<RUN>\\plants_short_a\\work\\shadow_d"
+   ],
+   "overlay": {},
+   "out_sha256": "44bc0a5bb9a524be9dbe39bc8a935f9cedd3f8fee151a9d96caec56ee5f84881"
+  },
+  "lean_githash": [
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "header": [
+   [
+    "format",
+    "kexport-1"
+   ],
+   [
+    "lean_githash",
+    "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+   ],
+   [
+    "lean_version",
+    "4.35.0"
+   ],
+   [
+    "search_path",
+    "<RUN>\\plants_short_a\\work\\shadow_d"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<SHORT_A>\\.lake\\build\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "search_path",
+    "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+   ],
+   [
+    "import",
+    "KPlant <RUN>\\plants_short_a\\work\\shadow_d\\KPlant.olean"
+   ],
+   [
+    "lake_manifest_sha_input_bytes",
+    "3337"
+   ],
+   [
+    "package",
+    "mathlib manifest_rev=56a005855ea17e0b0958f73ec801ae140b0a1679 checked_out=56a005855ea17e0b0958f73ec801ae140b0a1679"
+   ],
+   [
+    "package",
+    "plausible manifest_rev=dfa4f38190d07c37e315953e08b90fe2d95b3c24 checked_out=dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+   ],
+   [
+    "package",
+    "LeanSearchClient manifest_rev=d6b4c7be5be75ec4917c873ac50c756dc1436372 checked_out=d6b4c7be5be75ec4917c873ac50c756dc1436372"
+   ],
+   [
+    "package",
+    "importGraph manifest_rev=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93 checked_out=a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+   ],
+   [
+    "package",
+    "proofwidgets manifest_rev=df72b022e558978a1c50264cfc4d7fec86fa8e04 checked_out=df72b022e558978a1c50264cfc4d7fec86fa8e04"
+   ],
+   [
+    "package",
+    "aesop manifest_rev=4a174c490d8707121c4a9290800489f105d85e07 checked_out=4a174c490d8707121c4a9290800489f105d85e07"
+   ],
+   [
+    "package",
+    "Qq manifest_rev=dce0ad79c486cb1fb504af04f953c3466b0c6db8 checked_out=dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+   ],
+   [
+    "package",
+    "batteries manifest_rev=66e469188fe07963e5cf666c7d4433f45b8131c5 checked_out=66e469188fe07963e5cf666c7d4433f45b8131c5"
+   ],
+   [
+    "package",
+    "Cli manifest_rev=c24fe6078c630e89b489bffe59b3e20ac30d12c8 checked_out=c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+   ],
+   [
+    "import_level",
+    "Lean.OLeanLevel.private"
+   ],
+   [
+    "root",
+    "KPlant.wrap"
+   ],
+   [
+    "root_kind",
+    "defn"
+   ],
+   [
+    "root_type_head",
+    "(not a constant)"
+   ],
+   [
+    "root_type_is_bare_const",
+    "0"
+   ],
+   [
+    "root_module",
+    "KPlant"
+   ]
+  ],
+  "counts": {
+   "walked": 5387,
+   "nodes": 168922,
+   "proof_only": 2104
+  },
+  "table_sha256": "e72a491b1165223a930cbacba19b4011a19d69ec8534fb01528e30e0b41ba103"
+ },
+ "diff_sha256": "317d26f470c7ee6ccdd49785000261f37d387b6bc422633a1673153e41e0fda6",
+ "counts_line": "walked a 5386 b 5387; identical 5385, differing 1, only a 0, only b 1, missing a 0 b 0, proof-only a 2104 b 2104",
+ "verdict": "DIFFERS: see diff.json and diff.txt (selftest selftest_2026-12-03T110658Z.json)",
+ "selftest": {
+  "record": "<TOOL>\\selftest_records\\selftest_2026-12-03T110658Z.json",
+  "githashes": [
+   "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  ],
+  "finished": "2026-12-03T11:06:58Z"
+ },
+ "finished": "2026-12-03T11:30:14Z",
+ "rerun": "<TOOL>/rh_instance.py all --long <LONG> --short-a <SHORT_A> --tc-a leanprover/lean4:v4.35.0 --tc-b leanprover/lean4:v4.33.1 --long-iia evidence/long_iia_summary.json --long-evidence evidence/long_census.json --long-evidence evidence/long_census_plants.json --out <RUN>"
+}

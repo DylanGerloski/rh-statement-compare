@@ -1,0 +1,146 @@
+{
+ "label": "TRIAGE",
+ "compare_dir": "<RUN>\\compare_long_short_b",
+ "diff_sha256": "025303d6fa4cf4f774969df488d7d556ca16dcebdd476599bc5d9e4f5b1ddc37",
+ "tool_shas": {
+  "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
+  "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
+ },
+ "counts": {
+  "differing@a": {
+   "mathlib": 693,
+   "core": 25
+  },
+  "differing@b": {
+   "mathlib": 693,
+   "core": 25
+  },
+  "only_a@a": {
+   "mathlib": 110,
+   "core": 28
+  },
+  "only_b@b": {
+   "mathlib": 171,
+   "core": 16
+  }
+ },
+ "exceptions": [],
+ "sides": {
+  "a": {
+   "seconds": 141.8,
+   "header": [
+    [
+     "lean_githash",
+     "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<LONG>\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<ELAN>\\toolchains\\leanprover--lean4---v4.33.1\\lib\\lean"
+    ]
+   ],
+   "out_sha256": "cfba5380d97687f5a46f6b4c249a0854f350059d5c44f518ed5ba658e128cdf9"
+  },
+  "b": {
+   "seconds": 21.3,
+   "header": [
+    [
+     "lean_githash",
+     "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<SHORT_B>\\.lake\\build\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+    ],
+    [
+     "search_path",
+     "<ELAN>\\toolchains\\leanprover--lean4---v4.35.0\\lib\\lean"
+    ]
+   ],
+   "out_sha256": "18770147357d60ee59acf2a86269a477648bc96b333dd7ce8a362193828fc919"
+  }
+ }
+}

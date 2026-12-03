@@ -1,0 +1,125 @@
+{
+ "label": "TRIAGE",
+ "dir": "<SHORT_A>",
+ "pins": {
+  "dir": "<SHORT_A>",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "packages": [
+   {
+    "name": "mathlib",
+    "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "url": "https://github.com/leanprover-community/mathlib4"
+   },
+   {
+    "name": "plausible",
+    "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "url": "https://github.com/leanprover-community/plausible"
+   },
+   {
+    "name": "LeanSearchClient",
+    "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "url": "https://github.com/leanprover-community/LeanSearchClient"
+   },
+   {
+    "name": "importGraph",
+    "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "url": "https://github.com/leanprover-community/import-graph"
+   },
+   {
+    "name": "proofwidgets",
+    "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "url": "https://github.com/leanprover-community/ProofWidgets4"
+   },
+   {
+    "name": "aesop",
+    "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+    "url": "https://github.com/leanprover-community/aesop"
+   },
+   {
+    "name": "Qq",
+    "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "url": "https://github.com/leanprover-community/quote4"
+   },
+   {
+    "name": "batteries",
+    "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "url": "https://github.com/leanprover-community/batteries"
+   },
+   {
+    "name": "Cli",
+    "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "url": "https://github.com/leanprover/lean4-cli"
+   }
+  ],
+  "tree": {
+   "files": 808,
+   "sha256": "41137a5dcb7005e028e7cbc56f44cc711ddefaf9cce30bb7e29103d69e98e5a5"
+  },
+  "git_head": null,
+  "lake_manifest_sha256": "ff0cd80780246605d74442272ae33aaefd407a062ada68e9ccbb49904f341422"
+ },
+ "tool_shas": {
+  "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
+  "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e"
+ },
+ "r0": {
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\rootcheck_short_a\\r0.export.tsv",
+    "--import",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "--root",
+    "RiemannHypothesis"
+   ],
+   "cwd": "<SHORT_A>",
+   "rc": 0,
+   "seconds": 19.5,
+   "stdout_tail": "kexport: walked 5376 constants, 168870 nodes, 2104 proof-only, out <RUN>\\rootcheck_short_a\\r0.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\rootcheck_short_a\\r0.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "3616e3aa9ddd818ddfd1195ec8b712388724633a944d37a6195d9ccc5d3c292e"
+  },
+  "walked": 5376,
+  "table_sha256": "ea1c20565b3fcf6b0e63c1cb551a81975c709f1f010b39c054b618fa9878ff7c"
+ },
+ "top": {
+  "export": {
+   "cmd": [
+    "<ELAN>\\bin\\lake.exe",
+    "env",
+    "lean",
+    "--run",
+    "<TOOL>\\kexport.lean",
+    "--out",
+    "<RUN>\\rootcheck_short_a\\top.export.tsv",
+    "--import",
+    "Main",
+    "--root",
+    "RiemannHypothesis"
+   ],
+   "cwd": "<SHORT_A>",
+   "rc": 0,
+   "seconds": 177.2,
+   "stdout_tail": "kexport: walked 5376 constants, 168870 nodes, 2104 proof-only, out <RUN>\\rootcheck_short_a\\top.export.tsv\n",
+   "stderr_tail": "",
+   "out": "<RUN>\\rootcheck_short_a\\top.export.tsv",
+   "shadow": [],
+   "overlay": {},
+   "out_sha256": "b3f786546a7e81488de6cc51ea8e2529a58b9711f984b115f006a5e3a0611ac7"
+  },
+  "walked": 5376,
+  "table_sha256": "ea1c20565b3fcf6b0e63c1cb551a81975c709f1f010b39c054b618fa9878ff7c"
+ },
+ "byte_equal": true,
+ "githash": [
+  "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+ ]
+}

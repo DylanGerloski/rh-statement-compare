@@ -1,0 +1,18 @@
+=== Toy.idU
+--- a
+defn Toy.idU.{#1} : (Π[d] (Sort #0), (Π[d] #0, #1))
+  := (fun[d] (Sort #0) => (fun[d] #0 => #0))
+  [safe]
++++ b
+defn Toy.idU.{#1} : (Π[d] (Sort #0), (Π[d] #0, #1))
+  := (fun[d] (Sort #0) => (fun[d] #0 => ((id.{#0} #1) #0)))
+  [safe]
+
+=== id
+--- a
+(absent)
++++ b
+defn id.{#1} : (Π[i] (Sort #0), (Π[d] #0, #1))
+  := (fun[i] (Sort #0) => (fun[d] #0 => #0))
+  [safe]
+

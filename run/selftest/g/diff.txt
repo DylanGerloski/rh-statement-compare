@@ -1,0 +1,64 @@
+=== Toy.Pt.mk
+--- a
+ctor Toy.Pt.mk.{#0} : (Π[d] Nat, (Π[d] Nat, (Π[d] Nat, Toy.Pt)))
+  [induct=Toy.Pt;cidx=0;p=0;f=3;unsafe=0]
++++ b
+ctor Toy.Pt.mk.{#0} : (Π[d] Nat, (Π[d] Nat, (Π[d] Bool, Toy.Pt)))
+  [induct=Toy.Pt;cidx=0;p=0;f=3;unsafe=0]
+
+=== Toy.Pt.rec
+--- a
+rec Toy.Pt.rec.{#1} : (Π[i] (Π[d] Toy.Pt, (Sort #0)), (Π[d] (Π[d] Nat, (Π[d] Nat, (Π[d] Nat, (#3 (((Toy.Pt.mk #2) #1) #0))))), (Π[d] Toy.Pt, (#2 #0))))
+  [all=Toy.Pt;p=0;i=0;mot=1;min=1;k=0;unsafe=0]
++++ b
+rec Toy.Pt.rec.{#1} : (Π[i] (Π[d] Toy.Pt, (Sort #0)), (Π[d] (Π[d] Nat, (Π[d] Nat, (Π[d] Bool, (#3 (((Toy.Pt.mk #2) #1) #0))))), (Π[d] Toy.Pt, (#2 #0))))
+  [all=Toy.Pt;p=0;i=0;mot=1;min=1;k=0;unsafe=0]
+
+=== Toy.Pt.z
+--- a
+defn Toy.Pt.z.{#0} : (Π[d] Toy.Pt, Nat)
+  := (fun[d] Toy.Pt => #0.Toy.Pt#2)
+  [safe]
++++ b
+defn Toy.Pt.z.{#0} : (Π[d] Toy.Pt, Bool)
+  := (fun[d] Toy.Pt => #0.Toy.Pt#2)
+  [safe]
+
+=== Toy.Stmt
+--- a
+defn Toy.Stmt.{#0} : (Sort 0)
+  := (Π[d] Toy.Pt, (Π[d] ((((LE.le.{0} Nat) instLENat) ((((((HAdd.hAdd.{0,0,0} Nat) Nat) Nat) ((instHAdd.{0} Nat) instAddNat)) (Toy.Pt.x #0)) (Toy.Pt.y #0))) Toy.bound), ((Or ((Toy.g (((OfNat.ofNat.{0} Nat) 1) (instOfNatNat 1))) #1)) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.y #1)) ((Toy.Half.half Nat) Toy.instHalfNat))) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.z #1)) ((Toy.idU.{(succ 0)} Nat) (Toy.Pt.z #1)))) (((Eq.{(succ 0)} Nat) ((Toy.Box.x.{0} Nat) ((Toy.Box.mk.{0} Nat) (Toy.Pt.z #1)))) (Toy.Pt.z #1)))))))
+  [safe]
++++ b
+defn Toy.Stmt.{#0} : (Sort 0)
+  := (Π[d] Toy.Pt, (Π[d] ((((LE.le.{0} Nat) instLENat) ((((((HAdd.hAdd.{0,0,0} Nat) Nat) Nat) ((instHAdd.{0} Nat) instAddNat)) (Toy.Pt.x #0)) (Toy.Pt.y #0))) Toy.bound), ((Or ((Toy.g (((OfNat.ofNat.{0} Nat) 1) (instOfNatNat 1))) #1)) ((Or (((Eq.{(succ 0)} Nat) (Toy.Pt.y #1)) ((Toy.Half.half Nat) Toy.instHalfNat))) ((Or (((Eq.{(succ 0)} Bool) (Toy.Pt.z #1)) ((Toy.idU.{(succ 0)} Bool) (Toy.Pt.z #1)))) (((Eq.{(succ 0)} Bool) ((Toy.Box.x.{0} Bool) ((Toy.Box.mk.{0} Bool) (Toy.Pt.z #1)))) (Toy.Pt.z #1)))))))
+  [safe]
+
+=== Bool
+--- a
+(absent)
++++ b
+induct Bool.{#0} : (Sort (succ 0))
+  [p=0;i=0;all=Bool;ctors=Bool.false,Bool.true;rec=0;unsafe=0;refl=0]
+
+=== Bool.false
+--- a
+(absent)
++++ b
+ctor Bool.false.{#0} : Bool
+  [induct=Bool;cidx=0;p=0;f=0;unsafe=0]
+
+=== Bool.rec
+--- a
+(absent)
++++ b
+rec Bool.rec.{#1} : (Π[i] (Π[d] Bool, (Sort #0)), (Π[d] (#0 Bool.false), (Π[d] (#1 Bool.true), (Π[d] Bool, (#3 #0)))))
+  [all=Bool;p=0;i=0;mot=1;min=2;k=0;unsafe=0]
+
+=== Bool.true
+--- a
+(absent)
++++ b
+ctor Bool.true.{#0} : Bool
+  [induct=Bool;cidx=1;p=0;f=0;unsafe=0]
+

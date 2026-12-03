@@ -1,0 +1,29 @@
+{
+ "walked_a": 72,
+ "walked_b": 76,
+ "identical": 68,
+ "differing": [
+  "Toy.Pt.mk",
+  "Toy.Pt.rec",
+  "Toy.Pt.z",
+  "Toy.Stmt"
+ ],
+ "only_a": [],
+ "only_b": [
+  "Bool",
+  "Bool.false",
+  "Bool.rec",
+  "Bool.true"
+ ],
+ "root_pair": null,
+ "missing_a": [],
+ "missing_b": [],
+ "proof_only_a": [
+  "trivial"
+ ],
+ "proof_only_b": [
+  "trivial"
+ ],
+ "bad_a": [],
+ "bad_b": []
+}

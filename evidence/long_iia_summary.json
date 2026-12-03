@@ -1,0 +1,97 @@
+{
+ "started": "2026-12-03T10:41:14Z",
+ "label": "TRIAGE",
+ "rule": "criteria_rh_compression.md AMENDMENT 11f (ii-a)(ii-c), 11g",
+ "rev": "40e56bab026552e089d7afcfeff08d2defb9c005",
+ "toolchain": "leanprover/lean4:v4.33.1",
+ "opts": [
+  "-DautoImplicit=false",
+  "-DrelaxedAutoImplicit=false",
+  "-DmaxSynthPendingDepth=3",
+  "-Dpp.unicode.fun=true",
+  "-DmaxHeartbeats=4000000",
+  "--tstack=400000"
+ ],
+ "head_file_sha": "bfcc8dd0c379a891a0ed82016d6fc5c27f4d0ae5a3274c9e29d9667e72250008",
+ "runs": {
+  "base": {
+   "statements_sha": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+   "build_rc": 0,
+   "head_rc": 0,
+   "iia": [
+    "IIA_GITHASH 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "IIA_REPR Lean.Expr.const `RiemannHypothesis []",
+    "IIA_HEAD RiemannHypothesis",
+    "IIA_MODULE Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "IIA_CONST true"
+   ]
+  },
+  "p1_export": {
+   "statements_sha": "d08b8ce9b459e4d5157005a75b827c5cb29dc122b1905aa3a459450350679378",
+   "build_rc": 0,
+   "head_rc": 1,
+   "iia": [
+    "IIA_GITHASH 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "IIA_REPR Lean.Expr.app",
+    "IIA_HEAD sorryAx",
+    "IIA_MODULE Init.Prelude",
+    "IIA_CONST false"
+   ]
+  },
+  "p2_macro": {
+   "statements_sha": "220f09f4dba9f2312dbdc1b4bfa561c146320372b924816104e155e6097ba1fb",
+   "build_rc": 0,
+   "head_rc": 0,
+   "iia": [
+    "IIA_GITHASH 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "IIA_REPR Lean.Expr.const `Foo.RiemannHypothesis []",
+    "IIA_HEAD Foo.RiemannHypothesis",
+    "IIA_MODULE Statements",
+    "IIA_CONST false"
+   ]
+  },
+  "restored": {
+   "statements_sha": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+   "build_rc": 0,
+   "head_rc": 0,
+   "iia": [
+    "IIA_GITHASH 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "IIA_REPR Lean.Expr.const `RiemannHypothesis []",
+    "IIA_HEAD RiemannHypothesis",
+    "IIA_MODULE Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "IIA_CONST true"
+   ]
+  }
+ },
+ "lake_files_before": {
+  "lake-manifest.json": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+  "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+  "lakefile.toml": "b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c",
+  "lakefile.lean": null
+ },
+ "guard_rc": 0,
+ "final_statements_sha": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+ "final_build_rc": 0,
+ "final_statements_is_rev": true,
+ "iia_dir_removed": true,
+ "p1_outcome": "head sorryAx",
+ "verdict": {
+  "ii_a": "PASS",
+  "ii_c": "PASS"
+ },
+ "lake_files_after": {
+  "lake-manifest.json": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+  "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+  "lakefile.toml": "b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c",
+  "lakefile.lean": null
+ },
+ "lake_files_unchanged": true,
+ "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+ "log_sha256": {
+  "iia_head_base.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
+  "iia_head_restored.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5"
+ },
+ "ended": "2026-12-03T10:51:03Z",
+ "head": "RiemannHypothesis",
+ "error": null
+}

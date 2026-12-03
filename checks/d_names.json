@@ -1,0 +1,55 @@
+{
+ "label": "TRIAGE",
+ "file": "src/Lib/General/LinearAlgebra/Base.lean",
+ "line": 21,
+ "text": "GroupConeClass.toSubmonoidClass IsAffineAddMonoid.toHasUniqueDiv IsAffineAddMonoid.toIsAddFG",
+ "names": [
+  {
+   "name": "GroupConeClass.toSubmonoidClass",
+   "files_naming": {
+    "toSubmonoidClass": {
+     "LONG": 0,
+     "SHORT_A": 0
+    },
+    "SubmonoidClass": {
+     "LONG": 49,
+     "SHORT_A": 49
+    }
+   },
+   "no_source_at_long": false
+  },
+  {
+   "name": "IsAffineAddMonoid.toHasUniqueDiv",
+   "files_naming": {
+    "toHasUniqueDiv": {
+     "LONG": 0,
+     "SHORT_A": 1
+    },
+    "HasUniqueDiv": {
+     "LONG": 0,
+     "SHORT_A": 57
+    }
+   },
+   "no_source_at_long": true
+  },
+  {
+   "name": "IsAffineAddMonoid.toIsAddFG",
+   "files_naming": {
+    "toIsAddFG": {
+     "LONG": 0,
+     "SHORT_A": 0
+    },
+    "IsAddFG": {
+     "LONG": 0,
+     "SHORT_A": 1
+    }
+   },
+   "no_source_at_long": true
+  }
+ ],
+ "absent_at_long": [
+  "IsAffineAddMonoid.toHasUniqueDiv",
+  "IsAffineAddMonoid.toIsAddFG"
+ ],
+ "rule": "Sage #82014 item 3; Hearth #82015 item 4. grep -rlw over <PROJ>/.lake/packages/mathlib/Mathlib"
+}
