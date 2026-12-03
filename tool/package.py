@@ -783,6 +783,33 @@ def control_text(cd: Path, rl: list[str], libs: dict, dj: dict) -> str | None:
             f"the tool reports no difference where none can exist.")
 
 
+def same_counts_text(run: Path, cd: Path, rl: list[str], libs: dict, dj: dict, projects: dict, seen: dict) -> str | None:
+    """Architect #82191: a compare whose counts equal an earlier one's, against the same first side, where the two other
+    sides are one commit on one Lean and Mathlib (pins.json and their own compare's manifest.json): say the equality
+    is by construction."""
+    keys = ("walked_a", "walked_b", "identical", "differing", "only_a", "only_b")
+    for name, (rl0, dj0) in seen.items():
+        if len(rl0) != 2 or len(rl) != 2 or rl0[0] != rl[0] or any(dj0.get(k) != dj.get(k) for k in keys):
+            continue
+        x, y = rl[1], rl0[1]
+        if x not in libs or y not in libs or (libs[x]["url"], libs[x]["commit"]) != (libs[y]["url"], libs[y]["commit"]):
+            continue
+        pair = [c for c in run.glob("compare_*") if set(roles_of(c.name, projects)) == {x, y}]
+        if not pair or not (pair[0] / "manifest.json").exists():
+            continue
+        m = json.loads((pair[0] / "manifest.json").read_text(encoding="utf-8"))
+        tc, ml = set(), set()
+        for side in ("a", "b"):
+            pn = (m.get(side) or {}).get("pins") or {}
+            tc.add(pn.get("lean_toolchain"))
+            ml.add(next((q["rev"] for q in pn.get("packages", []) if q["name"] == "mathlib"), None))
+        if len(tc) != 1 or len(ml) != 1 or None in tc or None in ml:
+            continue
+        return (f"These counts equal {' vs '.join(rl0)}'s by construction, not as a second finding: {x} and {y} are the "
+                f"same commit (`pins.json`) on the same Lean and Mathlib (`run/{pair[0].name}/manifest.json`).")
+    return None
+
+
 def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: dict, pins_rec: dict, sc: dict,
                 dn: dict | None = None, lt: str | None = None, libs: dict | None = None) -> str:
     """The package's front page (Hearth #82002 item 3). It leads with what has never been checked, then the test, then
@@ -790,6 +817,7 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
     st = summ.get("stages", {})
     wl = where_lie(run, sc["holds"], projects)
     lines = []
+    seen = {}
     for cd in sorted(run.glob("compare_*")):
         if not (cd / "diff.json").exists():
             lines.append(f"- `run/{cd.name}/`: no diff.json, not read.")
@@ -808,6 +836,10 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
         ctl = control_text(cd, rl, libs or {}, dj)
         if ctl:
             lines.append("  - " + ctl)
+        same = same_counts_text(run, cd, rl, libs or {}, dj, projects, seen)
+        if same:
+            lines.append("  - " + same)
+        seen[cd.name] = (rl, dj)
     rc = [f"`run/{k}/`" for k, v in st.items() if k.startswith("rootcheck_short") and v.get("byte_equal")]
     plants = [k for k, v in st.items() if k.startswith("rh_plants") and v.get("ok")]
     d = None

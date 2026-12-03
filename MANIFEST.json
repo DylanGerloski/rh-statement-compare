@@ -1,7 +1,7 @@
 {
  "label": "TRIAGE",
  "format": "kcompare-package-1",
- "built": "2026-12-03T21:06:41Z",
+ "built": "2026-12-03T21:10:26Z",
  "run_started": "20261203T112048Z",
  "tool_shas_at_run": {
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
@@ -12,7 +12,7 @@
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
-  "package.py": "c5c3393f8d6bf162d51913d70e24b45e57d794b3ce28f01f026b23773e90d4da",
+  "package.py": "3b6ecbed2551165aefb3fe6fa1f8506c3535bee0dab2e000fd9056c077b32398",
   "README.md": "3d3ee97b0081c41960a44680a0d671121e396b538ffdb149d2a80a5589275986",
   "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
   "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
@@ -274,7 +274,7 @@
   "plants/plants_short_b/work/shadow_g_src/KPlant.lean": "79b947791d2d05e814df0d63ef21fc50f2ee589ae221a39bf8380d24539b23aa",
   "plants/plants_short_b/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
   "plants/plants_short_b/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
-  "README.md": "54e31de8bedc836a6c756214e8bb68b3ef76f7abb4ce5be4b73df244dee6dcbf",
+  "README.md": "39aa8dd332eb97eef955b989635d65774884559c63934541c9dadbeb2e4c77d4",
   "RERUN.md": "bed5acec528e75a795492527bf1bfd10129118e0f238e560ec09de7d23b33b2f",
   "run/all.json": "a8d901e788129a7e1560330e61fa92454a515211aaeeabf40d4144fc5bf21f57",
   "run/compare_long_short_a/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
@@ -456,7 +456,7 @@
   "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
-  "tool/package.py": "c5c3393f8d6bf162d51913d70e24b45e57d794b3ce28f01f026b23773e90d4da",
+  "tool/package.py": "3b6ecbed2551165aefb3fe6fa1f8506c3535bee0dab2e000fd9056c077b32398",
   "tool/README.md": "3d3ee97b0081c41960a44680a0d671121e396b538ffdb149d2a80a5589275986",
   "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
  }
