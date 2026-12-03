@@ -1,6 +1,6 @@
 {
  "label": "TRIAGE",
- "rule": "Architect #82124 kill line; Sage #82123",
+ "rule": "each kept export read whole, continuation lines included",
  "rev": "40e56bab026552e089d7afcfeff08d2defb9c005",
  "source": "evidence/long_census.json kept_list, rule K-export, each read whole from LONG at REV (continuation lines followed to the closing paren)",
  "check": "no name in the export list equals or ends in RiemannHypothesis/riemannHypothesis (case-insensitive), and the token appears nowhere in the export text",

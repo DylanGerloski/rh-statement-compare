@@ -1,6 +1,6 @@
 {
  "label": "TRIAGE",
- "rule": "Hearth #81959 (amends #81956); Architect #81958 item 2",
+ "rule": "each git blob at the pinned commit against the built tree, equal up to CRLF->LF",
  "at": "2026-12-03T17:05:39Z",
  "b": "<SHORT_A>",
  "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",

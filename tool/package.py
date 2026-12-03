@@ -219,6 +219,7 @@ def build(run: Path, out: Path, pins: Path | None, tool_dir: Path = HERE, requir
     pins_rec = pin_checks(list(extra_evidence or []), projects)
     if pins_rec["fails"]:
         raise SystemExit("REFUSED: a pin check fails the hand-over (Architect 11p):\n  " + "\n  ".join(pins_rec["fails"]))
+    relabel(out)
     (out / "checks").mkdir(exist_ok=True)
     ck = census_kept(out)
     if ck:
@@ -241,7 +242,8 @@ def build(run: Path, out: Path, pins: Path | None, tool_dir: Path = HERE, requir
         (out / "checks" / "d_names.json").write_text(scrub_text(json.dumps(dn, indent=1), pmap), encoding="utf-8",
                                                      newline="\n")
     (out / "README.md").write_text(scrub_text(readme_text(run, summ, projects, list(extra_evidence or []), le,
-                                                          pins_rec, sc, dn, long_text(out)), pmap), encoding="utf-8",
+                                                          pins_rec, sc, dn, long_text(out), libs_of(out)), pmap),
+                                   encoding="utf-8",
                                    newline="\n")
     # a clone under core.autocrlf=true (git's Windows default) would rewrite every text file to CRLF on checkout and
     # fail every sha256 in MANIFEST.json; `* -text` keeps each file's bytes (Smith, from a clone test, 2026-12-03)
@@ -325,7 +327,8 @@ def where_lie(run: Path, holds: bool, projects: dict[str, str] | None = None) ->
                                "its closure is Mathlib and Lean core at each side's pinned versions; every difference "
                                f"found is there (Mathlib {hv('a', 'package', 'mathlib')[:10]} against "
                                f"{hv('b', 'package', 'mathlib')[:10]}, Lean core v{hv('a', 'lean_version')} against "
-                               f"v{hv('b', 'lean_version')})")
+                               f"v{hv('b', 'lean_version')}, as recorded in "
+                               f"`run/{cd.name}/manifest.json`; library pins in `pins.json`)")
         else:
             ent["sentence"] = "differs, not classed"
         out[cd.name] = ent
@@ -408,7 +411,7 @@ def structural(run: Path, projects: dict[str, str]) -> dict:
     holds = (all(v["all_equal_and_clean"] for v in pk.values()) and bool(holders)
              and any(v["scope"] == "page check" for v in holders.values())
              and all(v["one_holder"] for v in holders.values() if v["scope"] == "page check"))
-    return {"label": LABEL, "rule": "Architect #81801 items 2-3, criteria RULING 11i / AMENDMENT 11j",
+    return {"label": LABEL, "rule": "read-only git and directory listings of each side, and every export's header lines",
             "export_headers": hdr, "packages": pk, "search_paths": list(holders.values()), "holds": holds,
             "githash_by_side": githash_by_side(hdr, projects)}
 
@@ -501,7 +504,7 @@ def pin_checks(evidence: list[str], projects: dict[str, str]) -> dict:
                      "only_in_git": d["only_git"], "differ_after_crlf_to_lf": d["differ_after_crlf_to_lf"],
                      "lean_libs": libs, "holds": not bad}
     missing = sorted(r for r in projects if r.startswith("SHORT") and r not in out)
-    return {"rule": "Architect AMENDMENT 11p", "trees": out, "missing": missing, "fails": fails,
+    return {"rule": "each project's git blobs at its pinned commit against its built tree", "trees": out, "missing": missing, "fails": fails,
             "holds": not fails and not missing}
 
 
@@ -563,7 +566,7 @@ def d_names(evidence: list[str], projects: dict) -> dict | None:
         rows.append({"name": name, "files_naming": cnt, "no_source_at_long": absent})
     return {"label": LABEL, "file": rel, "line": ln, "text": text.strip(), "names": rows,
             "absent_at_long": [r["name"] for r in rows if r["no_source_at_long"]],
-            "rule": "Sage #82014 item 3; Hearth #82015 item 4. grep -rlw over <PROJ>/.lake/packages/mathlib/Mathlib"}
+            "rule": "a whole-word search, grep -rlw over <PROJ>/.lake/packages/mathlib/Mathlib"}
 
 
 L_11F = ("Limit: these two checks do not exclude a definition the text search cannot see, such as a name built from "
@@ -583,6 +586,48 @@ CENSUS_KINDS = {
 DECL_RH = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local)\s+)*"
                      r"(?:def|theorem|lemma|abbrev|structure|class|inductive|opaque|axiom|instance|example)\s+"
                      r"(?:[\w.']*\.)?RiemannHypothesis\b")
+
+
+RELABEL = [
+    ('"criteria_rh_compression.md AMENDMENT 11f (ii-a)(ii-c), 11g"',
+     '"the head check of the long library\'s statement, with an altered-copy control"'),
+    ('"AMENDMENT 11f (ii-b), 11g pre-filter"',
+     '"a text search of every .lean file at the commit for the name, with a pre-filter"'),
+    ('"Hearth #81804; AMENDMENT 11k (Architect #81805); Sage #81808"',
+     '"rebuild of the short library on the long library\'s Lean and Mathlib, in one environment"'),
+    ('"cheap20"', '"first_20_modules"'),
+    ('"Architect #82124 kill line; Sage #82123"', '"each kept export read whole, continuation lines included"'),
+    ('"Hearth #81959 (amends #81956); Architect #81958 item 2"',
+     '"each git blob at the pinned commit against the built tree, equal up to CRLF->LF"'),
+    ("Pins from Scout #80157 (git ls-remote, about 19:51Z 2026-12-01, before any file was read). LONG's tarball check is "
+     "Hearth #80163 item 1; until it lands LONG is the mirror commit, 'byte identity claimed, not checked'.",
+     "Pins from git ls-remote, about 19:51Z 2026-12-01, before any file was read. LONG is the mirror repository's "
+     "commit; its byte identity with the original release is claimed, not checked here."),
+    ("the mathlib rev in SHORT-A's lake-manifest.json (Scout #80157, Forge #80249 item 2); rh_step s2a refuses another",
+     "the mathlib rev in SHORT-A's lake-manifest.json; the run refuses another"),
+    (" (Sage #81609 item 2, #81616 item 2)", ""),
+    (" (Architect AMENDMENT 11h)", ""),
+]
+RELABEL_DIRS = ["evidence", "checks", "run/selftest", "selftest_records"]
+
+
+def relabel(out: Path) -> list[str]:
+    """Internal record labels in the copied JSON records become plain text (stranger read S9). Tool sources are left as
+    run: the rerun checks their sha256. Returns the files changed."""
+    changed = []
+    files = [out / "pins.json"] + [f for d in RELABEL_DIRS for f in sorted((out / d).rglob("*.json"))]
+    for f in files:
+        if not f.exists():
+            continue
+        t = f.read_text(encoding="utf-8")
+        u = t
+        for a, b in RELABEL:
+            u = u.replace(a, b)
+        if u != t:
+            json.loads(u)
+            f.write_text(u, encoding="utf-8", newline="")
+            changed.append(f.relative_to(out).as_posix())
+    return changed
 
 
 def census_kept(out: Path) -> dict | None:
@@ -628,10 +673,12 @@ def long_text(out: Path) -> str | None:
         return None
     a = json.loads(ia.read_text(encoding="utf-8"))
     v = a.get("verdict") or {}
-    t = (f"The long library's top theorem is never built, so LONG is identified by two other checks. First, its theorem statement, elaborated under its own Lean, has Mathlib's "
-         f"`{a.get('head')}` constant at its head, at commit {str(a.get('rev'))[:10]} under Lean "
-         f"{str(a.get('githash'))[:10]}; the same check on a deliberately altered copy saw the change "
-         f"(`evidence/long_iia_summary.json`: {v.get('ii_a')}, {v.get('ii_c')}).")
+    t = (f"The long library's top theorem, `riemannHypothesis` (src/Main.lean:4, a line listed in "
+         f"`checks/census_kept.json`), is never built, so LONG is identified by two other checks. First, the head check: "
+         f"its theorem statement, elaborated under its own Lean, has Mathlib's `{a.get('head')}` constant at its head, "
+         f"at commit {str(a.get('rev'))[:10]} under Lean {str(a.get('githash'))[:10]}, and the same check on a "
+         f"deliberately altered copy saw the change (`evidence/long_iia_summary.json`, the head check's summary: head "
+         f"check {v.get('ii_a')}, altered copy {v.get('ii_c')}).")
     if ce.exists():
         c = json.loads(ce.read_text(encoding="utf-8"))
         t += (f" Second, a text search of all {c.get('files')} files at that commit for any other definition the name "
@@ -642,8 +689,9 @@ def long_text(out: Path) -> str | None:
             k = json.loads(ck.read_text(encoding="utf-8"))
             if k["all_lines_agree"]:
                 n = k["by_kind"]
-                t += (f" Each kept line is one of three kinds ({n.get('use', 0)} uses of the name or declarations with "
-                      f"other names, {n.get('export', 0)} namespace exports, {n.get('macro', 0)} tactic macros). None of "
+                t += (f" Each kept line is one of three kinds ({n.get('use', 0)} lines that use the name "
+                      f"RiemannHypothesis, some of them declaring theorems with other names such as riemannHypothesis; "
+                      f"{n.get('export', 0)} namespace exports; {n.get('macro', 0)} tactic macros). None of "
                       f"these kinds can change what RiemannHypothesis resolves to; the reasons, and a check of each "
                       f"line against its kind, are in `checks/census_kept.json`.")
     if (out / "run" / "rootcheck_long").is_dir():
@@ -659,26 +707,42 @@ PRIOR_RT = "https://github.com/Grativy6/rh_proof_redteam"
 PRIOR = {
     "earlier": (
         f"Christopher Pang's red-team ([Grativy6/rh_proof_redteam]({PRIOR_RT})) compared his own Lean corpus with the "
-        f"original long library on 24 November 2026: one frame lemma given the same claim, the same five-line proof shape "
-        f"and the same three axioms, checked by type ascription, definitional equality and `collectAxioms`, plus a "
+        f"original release of the long library on 24 November 2026; this package does not check that his copy is the "
+        f"commit LONG pins. For one lemma, his copy and the original had the same claim, the same five-line proof shape and "
+        f"the same three axioms (propext, Classical.choice, Quot.sound), checked by type ascription, definitional equality and `collectAxioms`, plus a "
         f"toolchain-upgrade run of his corpus ([receipt]({PRIOR_RT}/blob/61deb690b00cf7138deed8ab2b2dc1de84a7026b/receipt-archives/"
         f"2026-11-24-lean-check-comparison.md)). His experiment of 25 November 2026 in the same repository "
-        f"([apci-comparator]({PRIOR_RT}/tree/61deb690b00cf7138deed8ab2b2dc1de84a7026b/receipt-archives/apci-comparator)) tested whether a submission can keep a "
+        f"([comparator experiment]({PRIOR_RT}/tree/61deb690b00cf7138deed8ab2b2dc1de84a7026b/receipt-archives/apci-comparator)) tested whether a submission can keep a "
         f"theorem's name and visible type while changing a definition it depends on, using Lean's Comparator "
         f"(`lake comparator`) at one pin (Lean 4.36.0, one Mathlib), with `RiemannHypothesis`-shaped targets; it "
         f"checks the statement's transitive dependencies between the two exports, and found no bypass. A separate public replay "
         f"([someniceguy86/public-rh-comparator-replay](https://github.com/someniceguy86/public-rh-comparator-replay), "
         f"29 November 2026) runs `lake comparator` on the short library's own statement in one environment."),
     "adds": (
-        "What this package adds: the same walk across two pins, each library at its own Mathlib and Lean. It hashes "
+        "Beyond those runs, this package walks the statement's dependencies across two pins, each library at its own Mathlib and Lean. It hashes "
         "every kernel declaration in the statement's closure (theorem proofs skipped), lists every differing "
-        "declaration rather than stopping at a mismatch, and attributes each one to the Mathlib or Lean-core version "
+        "declaration rather than stopping at the first mismatch, and attributes each one to the Mathlib or Lean-core version "
         "each side pins."),
 }
 
 
+def libs_of(out: Path) -> dict:
+    """Role -> {url, commit, project} from the packaged pins.json, for naming and linking each library."""
+    f = out / "pins.json"
+    if not f.exists():
+        return {}
+    return {l["name"].replace("-", "_"): l for l in json.loads(f.read_text(encoding="utf-8")).get("libraries", [])}
+
+
+def lib_link(l: dict) -> str:
+    u = l["url"][:-4] if l["url"].endswith(".git") else l["url"]
+    sub = "" if l.get("project", ".") == "." else "/" + l["project"]
+    name = u.split("github.com/")[-1] + ("" if not sub else f", project {l['project']}")
+    return f"[{name}]({u}/tree/{l['commit']}{sub}) at commit {l['commit'][:10]}"
+
+
 def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: dict, pins_rec: dict, sc: dict,
-                dn: dict | None = None, lt: str | None = None) -> str:
+                dn: dict | None = None, lt: str | None = None, libs: dict | None = None) -> str:
     """The package's front page (Hearth #82002 item 3). It leads with what has never been checked, then the test, then
     what it takes. Every number is read here from a packaged file, and that file's path is printed beside it."""
     st = summ.get("stages", {})
@@ -709,17 +773,18 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
         fe = d.get("first_error") or {}
         first_n = len(d.get("first_n") or [])
         dl = (f"It was run: `evidence/d_summary.json` reads **{d.get('status')}**. It stopped while building the first "
-              f"{first_n} of the short library's own modules, after {d.get('total_cpu_s')} cpu-s. The first error "
+              f"{first_n} of {d.get('unit')}'s own modules, after {d.get('total_cpu_s')} cpu-s. The first error "
               f"(`evidence/{EVIDENCE_AS.get('d_cheap20.log')}`):\n\n"
               f"    {fe.get('line', '').strip()}\n\n"
-              f"The short library names a Mathlib constant that does not exist at the long library's Mathlib pin, so it "
+              f"{d.get('unit')} names a Mathlib constant that does not exist at the long library's Mathlib pin, so it "
               f"does not build there unedited.")
         if dn and dn.get("absent_at_long"):
             dl += (f" That error is only the first. The same line, {dn['file']}:{dn['line']}, names "
                    f"{len(dn['absent_at_long'])} constants with no source in the long library's Mathlib: "
                    f"{', '.join('`' + n + '`' for n in dn['absent_at_long'])} (`checks/d_names.json`, a text search of "
-                   f"each side's Mathlib). Building it would take a source edit to more than one name, and its size has not been "
-                   f"measured. It is not a one-line fix.")
+                   f"each side's Mathlib). So building {d.get('unit')} there needs at least "
+                   f"those {len(dn['absent_at_long'])} names changed in its source; how many other edits it needs has not "
+                   f"been measured.")
     else:
         dl = "It has not been run in this package."
     absent = (dn or {}).get("absent_at_long") or []
@@ -727,22 +792,28 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
         fe_name = re.search(r"`([^`]+)`", (d.get("first_error") or {}).get("line", "") or "")
         fe_short = fe_name.group(1).split(".")[-1] if fe_name else None
         others = [n.split(".")[-1] for n in absent if n.split(".")[-1] != fe_short]
-        why = (f"the direct test (rebuilding the short library on the long one's Lean and Mathlib) failed at its first "
-               f"{len(d.get('first_n') or [])} modules"
+        why = (f"the direct test (rebuilding {d.get('unit')}, SHORT_A, on the long library's Lean and Mathlib) stopped "
+               f"while building its first {len(d.get('first_n') or [])} modules"
                + (f"; its first error is `{fe_short}`" if fe_short else "")
                + (f", one of {len(absent)} names on that line (with {', '.join('`' + n + '`' for n in others)}) that have "
                   f"no source in the long library's Mathlib." if fe_short and absent and others else "."))
     else:
         why = "the direct test (rebuilding the short library on the long one's Lean and Mathlib) has not been run."
-    return f"""# Does the short RH library state the same theorem as the long one? (TRIAGE)
+    lb = libs or {}
+    named = "; ".join(f"{r} is {lib_link(lb[r])}" for r in ("LONG", "SHORT_A", "SHORT_B") if r in lb)
+    return f"""# Do the two short RH libraries in grh-lean state the same theorem as the long one? (TRIAGE)
 
-**Both short libraries state exactly Mathlib's `RiemannHypothesis` at their own pinned versions (identical as the
+**Both short libraries, grh-compact (SHORT_A) and grh (SHORT_B), state exactly Mathlib's `RiemannHypothesis` at their own pinned versions (identical as the
 kernel reads it, over that statement's closure). Whether that statement means the same across the two Mathlib
 versions is unresolved: {why}**
 
+The libraries, as pinned in `pins.json`: {named}. Every file here names them by those roles.
+
 The long library's statement has Mathlib's `RiemannHypothesis` constant at its head. Nothing here checks a proof, and
 nothing here proves the Riemann Hypothesis. Each number below is read from the file named beside it. `MANIFEST.json`
-has every file's sha256, and `RERUN.md` shows how to reproduce them.
+has every file's sha256, and `RERUN.md` shows how to reproduce them. TRIAGE, on every file, means these results have
+not yet been reproduced by an independent rerun. The tool sources in `tool/` keep the internal labels of the team that
+wrote them (record numbers in comments and help text); they are left as run, because the rerun checks their sha256.
 
 ## Earlier work
 {PRIOR['earlier']}
@@ -756,7 +827,8 @@ hashes by name. `tool/README.md` defines the hash. Planted changes check that th
 {", ".join(f"`run/{k[len('rh_'):]}/`" for k in plants) or "none"} all caught, and the toy selftest is
 `run/selftest/`. "The statement's closure" below means every kernel declaration reachable from Mathlib's
 `RiemannHypothesis`, under the Mathlib module that declares it: types, and the values of definitions, never proofs.
-For each short library, the walk from its own top theorem gives a table byte-equal to that walk
+For each short library, the walk from its own top theorem gives a table byte-equal to the walk from Mathlib's
+`RiemannHypothesis`
 ({", ".join(rc) or "none"}).
 
 ## What it found
@@ -803,7 +875,7 @@ def rerun_text(summ: dict, projects: list[str], le: dict | None = None, pins_rec
         for x in t["only_on_disk"]:
             pin_lines.append(f"     Only on disk: `{x['file']}`, in no lean_lib (each lib: name, srcDir, roots and globs: " +
                              "; ".join(f"{l['name']} srcDir {l['srcDir']} {l['roots'] + l['globs']}"
-                                       for l in t["lean_libs"]) + "), so no olean comes from it.")
+                                       for l in t["lean_libs"]) + "), so no olean comes from it (`evidence/" + t['pin_file'] + "`).")
     for role in (pins_rec or {}).get("missing", []):
         pin_lines.append(f"   - `<{role}>`: NO PIN FILE. Its commit rests on the build record alone.")
     pin_text = ("\n   Pin checks:\n" + "\n".join(pin_lines)) if pin_lines else ""
@@ -824,29 +896,41 @@ Paths in every record are written as role placeholders. Each one must point at:
 - `<TOOL>`: this package's `tool/` folder.
 - `<RUN>`: an empty directory for the rerun's outputs.
 - `<ELAN>`: elan's home. elan must provide the toolchain each project names in its `lean-toolchain`
-  ({own_tc}). A toolchain is identified by its name and the Lean githash that each export prints, never by its path.
+  ({own_tc}; each read from that project's `lean-toolchain`, and recorded per compare in `run/compare_*/manifest.json`).
+  A toolchain is identified by its name and the Lean githash that each export prints, never by its path.
   `--tc-a`/`--tc-b` below are not those: they name the toy selftest's two toolchains (here
-  {json.dumps(tcs) if tcs else "the two named in the run's selftest record"}).{long_l}
+  {json.dumps(tcs) if tcs else "the two named in the run's selftest record"}, from `run/all.json`).{long_l}
 
 1. Set up each project above. LONG builds `Statements` only; its top module `Main` is never built.
    Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
-   was built on Windows with core.autocrlf=true; each project's own files' line endings are in `MANIFEST.json`
-   `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). To reproduce that
-   build exactly, clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string
-   literal. The closure of Mathlib's `RiemannHypothesis` is drawn from Mathlib, the packages Mathlib depends on, and
-   Lean core. Every package's oleans are fetched by `lake exe cache get`, and core comes with elan's toolchain, so no
+   was built on Windows with core.autocrlf=true, git's Windows default (the setting itself is not recorded in a file
+   here; what it produced is). Each project's own files' line endings are in `MANIFEST.json`
+   `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). LONG is LF because its tree in
+   that run was not a git clone (it had no .git directory; not recorded in this package), so autocrlf never applied
+   to it. To reproduce that build
+   exactly, clone the short libraries with core.autocrlf=true instead. CR changes a kernel term only inside a
+   multi-line string literal (Lean 4 behaviour, not tested here). The closure of Mathlib's `RiemannHypothesis` is drawn from Mathlib, the packages Mathlib depends on, and
+   Lean core. Every package's oleans are fetched by `lake exe cache get` (how they were obtained in the packaged run is not
+   recorded in this package), and core comes with elan's toolchain, so no
    verdict on that closure depends on any source's line endings. `line_endings` in MANIFEST.json counts each
    project's own files, not .lake/packages.
    Pin checks of a CRLF tree read "equal to the commit's blobs up to CRLF->LF", never byte-equal.{pin_text}
 2. Run everything, in order. Each stage stops the chain on failure:
 
        python <TOOL>/rh_instance.py all --long <LONG> --short-a <SHORT_A> --short-b <SHORT_B> \\
-           --tc-a <toolchain A> --tc-b <toolchain B> --out <RUN>
+           --tc-a <toolchain A> --tc-b <toolchain B> \\
+           --long-iia evidence/long_iia_summary.json \\
+           --long-evidence evidence/long_census.json --long-evidence evidence/long_census_plants.json \\
+           --out <RUN>
+
+   `--long-iia` is required: it is the head check's summary for LONG (described above), and without it the chain
+   stops with LONG not established. `--long-evidence` carries the text-search records into the run with their
+   sha256. Both paths are relative to this package's root, so run the command from there.
 
 3. Compare your `*.hashes.tsv` with `run/`. Each one is a sorted `name kind sha256` table over the closure.
    Equal tables mean equal kernel declarations under the hash defined in `tool/README.md`.
 
-{chr(10).join('DROPPED ' + d for d in dropped(summ)) + chr(10) + chr(10) if dropped(summ) else ''}The packaged run started {summ.get('started')}. Its tool sha256 were {json.dumps(summ.get('tool_shas'))}.
+{chr(10).join('DROPPED ' + d for d in dropped(summ)) + chr(10) + chr(10) if dropped(summ) else ''}The packaged run started {summ.get('started')} (`run/all.json` `started`). Its tool sha256 were {json.dumps(summ.get('tool_shas'))}.
 """
 
 

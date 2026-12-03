@@ -208,7 +208,7 @@
    "fails": []
   },
   "u": {
-   "what": "a universe parameter renamed in a closure def and a closure structure (idU.{u}, Box.{u} -> .{w}): type, value, ctor and recursor rules all renamed; the kernel sees no change (Sage #81609 item 2, #81616 item 2)",
+   "what": "a universe parameter renamed in a closure def and a closure structure (idU.{u}, Box.{u} -> .{w}): type, value, ctor and recursor rules all renamed; the kernel sees no change",
    "planted": {
     "differing": [],
     "only_a": [],
@@ -222,7 +222,7 @@
    "fails": []
   },
   "v": {
-   "what": "a universe-polymorphic closure def's body changed under the same type (idU := a -> id a); must differ (Architect AMENDMENT 11h)",
+   "what": "a universe-polymorphic closure def's body changed under the same type (idU := a -> id a); must differ",
    "planted": {
     "differing": [
      "Toy.idU"

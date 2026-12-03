@@ -1,6 +1,6 @@
 {
  "label": "TRIAGE",
- "note": "Pins from Scout #80157 (git ls-remote, about 19:51Z 2026-12-01, before any file was read). LONG's tarball check is Hearth #80163 item 1; until it lands LONG is the mirror commit, 'byte identity claimed, not checked'.",
+ "note": "Pins from git ls-remote, about 19:51Z 2026-12-01, before any file was read. LONG is the mirror repository's commit; its byte identity with the original release is claimed, not checked here.",
  "libraries": [
   {"name": "LONG", "url": "https://github.com/homeowmorphism/riemann-hypothesis-original.git",
    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005", "repo_dir": "riemann-hypothesis-original", "project": "."},
@@ -10,6 +10,6 @@
    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207", "repo_dir": "grh-lean", "project": "grh-compact"},
   {"name": "MATHLIB-SHORT", "url": "https://github.com/leanprover-community/mathlib4.git",
    "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679", "repo_dir": "mathlib4", "project": ".",
-   "note": "the mathlib rev in SHORT-A's lake-manifest.json (Scout #80157, Forge #80249 item 2); rh_step s2a refuses another"}
+   "note": "the mathlib rev in SHORT-A's lake-manifest.json; the run refuses another"}
  ]
 }

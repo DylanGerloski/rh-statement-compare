@@ -1,6 +1,6 @@
 {
  "label": "TRIAGE",
- "rule": "AMENDMENT 11f (ii-b), 11g pre-filter",
+ "rule": "a text search of every .lean file at the commit for the name, with a pre-filter",
  "rev": "40e56bab026552e089d7afcfeff08d2defb9c005",
  "files": 175187,
  "hits": 1966,

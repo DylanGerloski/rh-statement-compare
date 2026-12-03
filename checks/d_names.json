@@ -51,5 +51,5 @@
   "IsAffineAddMonoid.toHasUniqueDiv",
   "IsAffineAddMonoid.toIsAddFG"
  ],
- "rule": "Sage #82014 item 3; Hearth #82015 item 4. grep -rlw over <PROJ>/.lake/packages/mathlib/Mathlib"
+ "rule": "a whole-word search, grep -rlw over <PROJ>/.lake/packages/mathlib/Mathlib"
 }

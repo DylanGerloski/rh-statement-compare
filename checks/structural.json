@@ -1,6 +1,6 @@
 {
  "label": "TRIAGE",
- "rule": "Architect #81801 items 2-3, criteria RULING 11i / AMENDMENT 11j",
+ "rule": "read-only git and directory listings of each side, and every export's header lines",
  "export_headers": {
   "compare_long_short_a/a.export.tsv": [
    [

@@ -1,7 +1,7 @@
 {
  "label": "TRIAGE",
  "format": "kcompare-package-1",
- "built": "2026-12-03T19:19:10Z",
+ "built": "2026-12-03T19:43:04Z",
  "run_started": "20261203T112048Z",
  "tool_shas_at_run": {
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
@@ -12,8 +12,8 @@
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
-  "package.py": "f4214a6df72e8159d262ecd220e7739ad6d52f299ec8225750edfd7f02faaa5c",
-  "README.md": "3b9f4d0aebf4c3ae50256863b34a386e41af97fa54df0772c6fa920efe9d26fd",
+  "package.py": "36a8b1cf43bc77b948d08150e4956e0b11cf54d04838fb63d40e909d902820b0",
+  "README.md": "987d41857ecf20c38796a8310180f30c817278f3eaaf2ae9bdc76338479e8eea",
   "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
   "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
  },
@@ -46,7 +46,7 @@
     "core",
     "mathlib"
    ],
-   "sentence": "both sides state Mathlib's own RiemannHypothesis, so the only thing that can differ in its closure is Mathlib and Lean core at each side's pinned versions; every difference found is there (Mathlib 0df444a360 against 56a005855e, Lean core v4.33.1 against v4.35.0)"
+   "sentence": "both sides state Mathlib's own RiemannHypothesis, so the only thing that can differ in its closure is Mathlib and Lean core at each side's pinned versions; every difference found is there (Mathlib 0df444a360 against 56a005855e, Lean core v4.33.1 against v4.35.0, as recorded in `run/compare_long_short_a/manifest.json`; library pins in `pins.json`)"
   },
   "compare_long_short_b": {
    "attrib_json": true,
@@ -74,7 +74,7 @@
     "core",
     "mathlib"
    ],
-   "sentence": "both sides state Mathlib's own RiemannHypothesis, so the only thing that can differ in its closure is Mathlib and Lean core at each side's pinned versions; every difference found is there (Mathlib 0df444a360 against 56a005855e, Lean core v4.33.1 against v4.35.0)"
+   "sentence": "both sides state Mathlib's own RiemannHypothesis, so the only thing that can differ in its closure is Mathlib and Lean core at each side's pinned versions; every difference found is there (Mathlib 0df444a360 against 56a005855e, Lean core v4.33.1 against v4.35.0, as recorded in `run/compare_long_short_b/manifest.json`; library pins in `pins.json`)"
   },
   "compare_short_b_short_a": {
    "attrib_json": false,
@@ -103,7 +103,7 @@
   }
  },
  "pin_checks": {
-  "rule": "Architect AMENDMENT 11p",
+  "rule": "each project's git blobs at its pinned commit against its built tree",
   "trees": {
    "SHORT_A": {
     "pin_file": "shorta_pin.json",
@@ -245,19 +245,19 @@
  "files": {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   "checks/census_kept.json": "5320c4cc7bfc6e639058562381585f0cf9bb909059fc903958ac069fea1c30e0",
-  "checks/d_names.json": "cf01ffb8d4d0dc3ce771b0fbe6a99bd59ecde761e8efc0020796c304ab4829c2",
-  "checks/structural.json": "dd41102149d95816da6cc3ad43bbc860d7336d2c10a7f01bf809e52f14262b6a",
+  "checks/d_names.json": "dfdfcc06690c4b1e91cbadbe58c8482870e526854a877ff5288047a699db7a1f",
+  "checks/structural.json": "2803bbd35d5d5f949c85ed68c2bc27f80f4afc84210c0c628af49c48552a92f3",
   "evidence/d_first20_modules.log": "81f4ad20af05d511a93254df74c3625528b0afefd20bfa4987d3b1217e55c368",
-  "evidence/d_summary.json": "a0e81ff80281db7536bd2d2218c0a855ddd9be002ae2abdaad3b76b62cf4c885",
+  "evidence/d_summary.json": "89ba7405c9d4ad6404763ab6b4fbd220da6e1427026e251f799622cd731843cf",
   "evidence/iia_head_base.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
   "evidence/iia_head_restored.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
-  "evidence/long_census.json": "39404f728ed702f1c916cf9610cb81b190035d1cf7eb0013be3ac78edee325a4",
-  "evidence/long_census_exports_full.json": "3967334cf78dd37e56cb8dcd2df08b87fdc69e488d923958490da87023432a8a",
-  "evidence/long_census_plants.json": "69ef758e3ac4e85fb30ded2191c7f66ea922d28fe6a8c611409fcf08084eb851",
-  "evidence/long_iia_summary.json": "e0630ac45a9ea23ebae0e8c86e206b422ff803795fdea05558719e2ed472575f",
-  "evidence/shorta_pin.json": "ac976f230bdb8d23723066843f0b0419795cce9726bff1bad5feb549b74285ba",
-  "evidence/shortb_pin.json": "71088fa521764f0099c0b6f51c112eda222b8b35988d24f39dd0ba69a345da78",
-  "pins.json": "84901c2d91e30c69f22592dba0027730fc1c09eebfae73e35f7e4316d5cbd647",
+  "evidence/long_census.json": "e8505a0e6d8efe890a51e9a5ea96577014c9ca4cc856ec0d02203e593b51bc42",
+  "evidence/long_census_exports_full.json": "af96008954a981d9121f8697e62943433df280c050406ba755e6d67ce096b96b",
+  "evidence/long_census_plants.json": "2d2c716775c811e1f450a8d1ccca6279a7227901593cedeed19365ead20ddafe",
+  "evidence/long_iia_summary.json": "20618f2a60f23395c7a759d423e4c6bebdcd45f22bdb9ec056215a57441e5dfa",
+  "evidence/shorta_pin.json": "4b455ee9802b84ed0cc275e6f79557e2b1310657044fccb26ded425d405791d4",
+  "evidence/shortb_pin.json": "48fd898ee3d081c4b3394e6e073d9f701af00fb1e10f43ec9fc8d14cdd5bdf8c",
+  "pins.json": "c4961e6b11a7a8a7dcba94b5a34ea1559b7faf3a7075e4f12de8bd4c8f6835a6",
   "plants/plants_short_a/work/shadow_a_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "71dc2b765ff744e57276035816c0d474c79f4b8b9e32a629fee4c3bd16e320a1",
   "plants/plants_short_a/work/shadow_b_src/KPlant.lean": "c8cb24f9787595e7cd704043b101472614396981ca90755d4e69069e69a98457",
   "plants/plants_short_a/work/shadow_c_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "890b5b8f6f700f8c13017d315cb4c519fb0b62df955efcb264543b1b70a8ffbe",
@@ -274,8 +274,8 @@
   "plants/plants_short_b/work/shadow_g_src/KPlant.lean": "79b947791d2d05e814df0d63ef21fc50f2ee589ae221a39bf8380d24539b23aa",
   "plants/plants_short_b/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
   "plants/plants_short_b/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
-  "README.md": "5d464a7dfc52b9f9bba9402fc8d01a368604bafdb77b211ea905c6d2a33badbe",
-  "RERUN.md": "e88798fd04cafa941c6fd00406db24d92e130dfa0a506e65e8ee825434419c41",
+  "README.md": "b4c679c424ac709336cee0c430f2228dd884360400a82ec64ac3ffcf1363b38c",
+  "RERUN.md": "2ca93c22b4beabbb8a56e6bea97414b12f1d8f0dcbaea8d9394ecbfc79c8fab4",
   "run/all.json": "a8d901e788129a7e1560330e61fa92454a515211aaeeabf40d4144fc5bf21f57",
   "run/compare_long_short_a/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
   "run/compare_long_short_a/attrib/a.modules.tsv": "32cc4aa4ec42483ddb3d7a72a67aa91378fb0184f0f7a0999126ca6e591c8522",
@@ -438,7 +438,7 @@
   "run/selftest/ref/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
   "run/selftest/ref/diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "run/selftest/ref/manifest.json": "9649db6802810c33f41c32ca97f462cac878d9746f64a8162bed4e1704cae78f",
-  "run/selftest/selftest.json": "1c8da932f4c03b6c9c2f578eda0ddf92f606d921240d3b594cdd30f788400857",
+  "run/selftest/selftest.json": "f3e2758f7c7ecf65104090d3d57c918b63c5a845d890e2cf25f1a354519e9da3",
   "run/selftest/u/a.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
   "run/selftest/u/b.hashes.tsv": "8cb6c370fc2796569ebec1e7c96edbe2397acc408bec95179ebd14446989e563",
   "run/selftest/u/diff.json": "3a8f18062c1f7f729f62517f28c43705328e33050d68419e432c516a52d66ee3",
@@ -449,15 +449,15 @@
   "run/selftest/v/diff.json": "214f08d8022deaa8e559459a1d853b5a2f75bb473124770f351ec4b08d17ab74",
   "run/selftest/v/diff.txt": "54a8687d4da55f8ada7601bc510906b8cf96c401ed8496588d86ab423e661047",
   "run/selftest/v/manifest.json": "38f75a60e8f0b1c70b8dcd229678e0790dd8d480f633049d30e8c9b886b95ed2",
-  "selftest_records/selftest_2026-12-03T105706Z.json": "e577d25cb44acc663802276ce8025729191a9580d04ccf372ea8b992864538b6",
-  "selftest_records/selftest_2026-12-03T110658Z.json": "2ed24eafa377b7856d1fd43d614f23dc0590111f01608885f84a10dc647019fc",
-  "selftest_records/selftest_2026-12-03T112258Z.json": "1c8da932f4c03b6c9c2f578eda0ddf92f606d921240d3b594cdd30f788400857",
+  "selftest_records/selftest_2026-12-03T105706Z.json": "08e52d5bd5cbe67742f58dbf8ff72da5ccca7ad08aa476fa4441a7f453b0973d",
+  "selftest_records/selftest_2026-12-03T110658Z.json": "3956b2932cd07a00a8e89719328d0ff0584b161b8f3b96ed8e2d3d189b610eb8",
+  "selftest_records/selftest_2026-12-03T112258Z.json": "f3e2758f7c7ecf65104090d3d57c918b63c5a845d890e2cf25f1a354519e9da3",
   "tool/attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77",
   "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
-  "tool/package.py": "f4214a6df72e8159d262ecd220e7739ad6d52f299ec8225750edfd7f02faaa5c",
-  "tool/README.md": "3b9f4d0aebf4c3ae50256863b34a386e41af97fa54df0772c6fa920efe9d26fd",
+  "tool/package.py": "36a8b1cf43bc77b948d08150e4956e0b11cf54d04838fb63d40e909d902820b0",
+  "tool/README.md": "987d41857ecf20c38796a8310180f30c817278f3eaaf2ae9bdc76338479e8eea",
   "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
  }
 }

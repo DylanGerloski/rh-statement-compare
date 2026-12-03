@@ -1,7 +1,7 @@
 {
  "started": "2026-12-03T10:41:14Z",
  "label": "TRIAGE",
- "rule": "criteria_rh_compression.md AMENDMENT 11f (ii-a)(ii-c), 11g",
+ "rule": "the head check of the long library's statement, with an altered-copy control",
  "rev": "40e56bab026552e089d7afcfeff08d2defb9c005",
  "toolchain": "leanprover/lean4:v4.33.1",
  "opts": [
