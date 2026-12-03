@@ -24,7 +24,7 @@
    "cpu_s": 62.0,
    "peak_commit_mb": 9187,
    "end": "2026-12-03T17:09:41Z",
-   "log": "evidence/d_cheap20.log"
+   "log": "evidence/d_first20_modules.log"
   }
  ],
  "tree_except_before": {

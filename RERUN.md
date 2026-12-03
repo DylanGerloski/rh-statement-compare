@@ -12,19 +12,19 @@ Paths in every record are written as role placeholders. Each one must point at:
   `--tc-a`/`--tc-b` below are not those: they name the toy selftest's two toolchains (here
   {"a": "leanprover/lean4:v4.35.0", "b": "leanprover/lean4:v4.33.1"}).
 
-LONG is established by (ii-a) and (ii-b), not by its top theorem (Architect 11f). (ii-a) `evidence/long_iia_summary.json`: ii_a PASS, ii_c PASS, head `RiemannHypothesis` at 40e56bab02 under Lean 819816b2e0. (ii-b) `evidence/long_census.json`: 175187 files at 40e56bab02, 1966 hits in 1128 files, 89 kept (AMENDMENT 11f (ii-b), 11g pre-filter). R0 against `Statements` on LONG, an extra stage and not a page check: `run/rootcheck_long/`. L: (ii) does not exclude a shadowing route the census cannot see, e.g. a name built from strings inside an elaborator; only (i), the full Main root, closes that.
+The long library's top theorem is never built (its top module imports about 175k modules), so LONG is identified by two other checks. First, its theorem statement, elaborated under its own Lean, has Mathlib's `RiemannHypothesis` constant at its head, at commit 40e56bab02 under Lean 819816b2e0; the same check on a deliberately altered copy saw the change (`evidence/long_iia_summary.json`: PASS, PASS). Second, a text search of all 175187 files at that commit for any other definition the name could resolve to: 1966 hits in 1128 files, 89 kept after dropping local and tactic uses (`evidence/long_census.json`). The walk from Mathlib's `RiemannHypothesis` is also compared with the walk from the long library's `Statements` module, as an extra check: `run/rootcheck_long/`. Limit: these two checks do not exclude a definition the text search cannot see, such as a name built from strings inside an elaborator. Only building and walking the long library's whole top module would close that.
 
 1. Set up each project above. LONG builds `Statements` only, because its `Main` is about 175k modules.
    Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
    was built on Windows with core.autocrlf=true; each project's own files' line endings are in `MANIFEST.json`
    `line_endings` (LONG LF, SHORT_A CRLF, SHORT_B CRLF). To reproduce that
    build exactly, clone with core.autocrlf=true instead. CR changes a kernel term only inside a multi-line string
-   literal. R0's closure is drawn from Mathlib, the packages Mathlib depends on, and Lean core. Every package's oleans
-   are fetched by `lake exe cache get`, and core comes with elan's toolchain, so no R0 verdict depends on any source's
-   line endings (Architect 11n (L)). `line_endings` in MANIFEST.json counts each project's own files, not
-   .lake/packages.
+   literal. The closure of Mathlib's `RiemannHypothesis` is drawn from Mathlib, the packages Mathlib depends on, and
+   Lean core. Every package's oleans are fetched by `lake exe cache get`, and core comes with elan's toolchain, so no
+   verdict on that closure depends on any source's line endings. `line_endings` in MANIFEST.json counts each
+   project's own files, not .lake/packages.
    Pin checks of a CRLF tree read "equal to the commit's blobs up to CRLF->LF", never byte-equal.
-   Pin checks (Architect 11p):
+   Pin checks:
    - `<SHORT_A>` against 72fead102f:grh-compact: 807 of 807 files in git equal up to CRLF->LF, 0 differ, 0 only in git, 1 only on disk (`evidence/shorta_pin.json`).
      Only on disk: `scripts/J2UsedDump.lean`, in no lean_lib (each lib: name, srcDir, roots and globs: Lib srcDir src ['Lib', 'Lib.+']; New srcDir src ['New', 'New.+']; Main srcDir src ['Statements', 'Main']; Challenge srcDir .. ['Challenge']), so no olean comes from it.
    - `<SHORT_B>` against 72fead102f:grh: 818 of 818 files in git equal up to CRLF->LF, 0 differ, 0 only in git, 0 only on disk (`evidence/shortb_pin.json`).
