@@ -67,7 +67,7 @@ shadow directory, and the export puts that directory first on the search path (`
   with both walk counts. It also prints the top decl's type head from inside Lean. On SHORT this checks the
   library's own top theorem, and a CLOSED head stops the run. On LONG it is an extra stage (R0 against
   `Statements`), labelled so.
-- **How LONG is identified.** LONG's top module is never built (it imports about 175k modules), and its
+- **How LONG is identified.** LONG's top module is never built, and its
   `Statements` module holds no `riemannHypothesis`. LONG rests on two checks run beside this tool: its theorem
   statement, elaborated under its own Lean, has Mathlib's `RiemannHypothesis` at its head (with a deliberately altered
   copy seen to change), and a text search of the whole commit for any other definition the name could resolve to.

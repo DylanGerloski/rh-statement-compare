@@ -219,6 +219,11 @@ def build(run: Path, out: Path, pins: Path | None, tool_dir: Path = HERE, requir
     pins_rec = pin_checks(list(extra_evidence or []), projects)
     if pins_rec["fails"]:
         raise SystemExit("REFUSED: a pin check fails the hand-over (Architect 11p):\n  " + "\n  ".join(pins_rec["fails"]))
+    (out / "checks").mkdir(exist_ok=True)
+    ck = census_kept(out)
+    if ck:
+        (out / "checks" / "census_kept.json").write_text(json.dumps(ck, indent=1, ensure_ascii=False), encoding="utf-8",
+                                                         newline="\n")
     (out / "RERUN.md").write_text(scrub_text(rerun_text(summ, sorted(projects), le, pins_rec, projects, long_text(out)),
                                              pmap), encoding="utf-8",
                                   newline="\n")
@@ -565,6 +570,56 @@ L_11F = ("Limit: these two checks do not exclude a definition the text search ca
          "strings inside an elaborator. Only building and walking the long library's whole top module would close that.")
 
 
+CENSUS_KINDS = {
+    "K-token": ("use", "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant "
+                       "with another name. No kept line declares a constant whose last component is RiemannHypothesis."),
+    "K-export": ("export", "A namespace export whose name list does not contain a name equal to or ending in "
+                           "RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation "
+                           "lines included, from evidence/long_census_exports_full.json (the census line is cut at "
+                           "the first line or 240 characters)."),
+    "K-ident": ("macro", "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, "
+                         "never on a term identifier."),
+}
+DECL_RH = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped|local)\s+)*"
+                     r"(?:def|theorem|lemma|abbrev|structure|class|inductive|opaque|axiom|instance|example)\s+"
+                     r"(?:[\w.']*\.)?RiemannHypothesis\b")
+
+
+def census_kept(out: Path) -> dict | None:
+    """Every kept line of the long library's text search, with its kind, the reason that kind cannot change what
+    RiemannHypothesis resolves to, and a mechanical check of the line against its kind. The reasons are per kind, as
+    the hand reading gave them; the file does not say each line was read by hand."""
+    ce = out / "evidence" / "long_census.json"
+    if not ce.exists():
+        return None
+    c = json.loads(ce.read_text(encoding="utf-8"))
+    ef = out / "evidence" / "long_census_exports_full.json"
+    full = ({r["at"]: r for r in json.loads(ef.read_text(encoding="utf-8")).get("rows", [])} if ef.exists() else {})
+    rows, by = [], collections.Counter()
+    for r in c.get("kept_list") or []:
+        kind, reason = CENSUS_KINDS.get(r.get("rule"), (None, None))
+        ln = r.get("line", "")
+        if kind == "use":
+            ok = "RiemannHypothesis" in ln and not DECL_RH.search(ln)
+        elif kind == "export":
+            fr = full.get(r.get("at"))
+            ok = (ln.lstrip().startswith("export") and fr is not None and not fr.get("names_riemannhypothesis")
+                  and not any(n.lower().endswith("riemannhypothesis") for n in fr.get("names", [])))
+        elif kind == "macro":
+            ok = bool(re.search(r'\bmacro\s+"[^"]+"', ln)) and ": tactic" in ln
+        else:
+            ok = False
+        by[kind or "unknown"] += 1
+        row = {"at": r.get("at"), "line": ln, "rule": r.get("rule"), "kind": kind, "reason": reason,
+               "line_agrees_with_kind": ok}
+        if kind == "export":
+            row["export_names_read_whole"] = len((full.get(r.get("at")) or {}).get("names", []))
+        rows.append(row)
+    return {"label": LABEL, "source": "evidence/long_census.json kept_list", "kept": len(rows), "by_kind": dict(by),
+            "all_lines_agree": bool(rows) and all(x["line_agrees_with_kind"] for x in rows),
+            "kinds": {v[0]: v[1] for v in CENSUS_KINDS.values()}, "lines": rows}
+
+
 def long_text(out: Path) -> str | None:
     """How LONG is identified, with its limit, written beside every result that uses LONG, in plain words (his inbox
     row 2086), read from the packaged evidence; None without it."""
@@ -573,8 +628,7 @@ def long_text(out: Path) -> str | None:
         return None
     a = json.loads(ia.read_text(encoding="utf-8"))
     v = a.get("verdict") or {}
-    t = (f"The long library's top theorem is never built (its top module imports about 175k modules), so LONG is "
-         f"identified by two other checks. First, its theorem statement, elaborated under its own Lean, has Mathlib's "
+    t = (f"The long library's top theorem is never built, so LONG is identified by two other checks. First, its theorem statement, elaborated under its own Lean, has Mathlib's "
          f"`{a.get('head')}` constant at its head, at commit {str(a.get('rev'))[:10]} under Lean "
          f"{str(a.get('githash'))[:10]}; the same check on a deliberately altered copy saw the change "
          f"(`evidence/long_iia_summary.json`: {v.get('ii_a')}, {v.get('ii_c')}).")
@@ -583,6 +637,15 @@ def long_text(out: Path) -> str | None:
         t += (f" Second, a text search of all {c.get('files')} files at that commit for any other definition the name "
               f"could resolve to: {c.get('hits')} hits in {c.get('hit_files')} files, {c.get('kept')} kept after "
               f"dropping local and tactic uses (`evidence/long_census.json`).")
+        ck = out / "checks" / "census_kept.json"
+        if ck.exists():
+            k = json.loads(ck.read_text(encoding="utf-8"))
+            if k["all_lines_agree"]:
+                n = k["by_kind"]
+                t += (f" Each kept line is one of three kinds ({n.get('use', 0)} uses of the name or declarations with "
+                      f"other names, {n.get('export', 0)} namespace exports, {n.get('macro', 0)} tactic macros). None of "
+                      f"these kinds can change what RiemannHypothesis resolves to; the reasons, and a check of each "
+                      f"line against its kind, are in `checks/census_kept.json`.")
     if (out / "run" / "rootcheck_long").is_dir():
         t += (" The walk from Mathlib's `RiemannHypothesis` is also compared with the walk from the long library's "
               "`Statements` module, as an extra check: `run/rootcheck_long/`.")
@@ -661,10 +724,14 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
         dl = "It has not been run in this package."
     absent = (dn or {}).get("absent_at_long") or []
     if d:
+        fe_name = re.search(r"`([^`]+)`", (d.get("first_error") or {}).get("line", "") or "")
+        fe_short = fe_name.group(1).split(".")[-1] if fe_name else None
+        others = [n.split(".")[-1] for n in absent if n.split(".")[-1] != fe_short]
         why = (f"the direct test (rebuilding the short library on the long one's Lean and Mathlib) failed at its first "
                f"{len(d.get('first_n') or [])} modules"
-               + (f", on {' and '.join('`' + n.split('.')[-1] + '`' for n in absent)}, names the long library's Mathlib "
-                  f"does not have." if absent else "."))
+               + (f"; its first error is `{fe_short}`" if fe_short else "")
+               + (f", one of {len(absent)} names on that line (with {', '.join('`' + n + '`' for n in others)}) that have "
+                  f"no source in the long library's Mathlib." if fe_short and absent and others else "."))
     else:
         why = "the direct test (rebuilding the short library on the long one's Lean and Mathlib) has not been run."
     return f"""# Does the short RH library state the same theorem as the long one? (TRIAGE)
@@ -761,7 +828,7 @@ Paths in every record are written as role placeholders. Each one must point at:
   `--tc-a`/`--tc-b` below are not those: they name the toy selftest's two toolchains (here
   {json.dumps(tcs) if tcs else "the two named in the run's selftest record"}).{long_l}
 
-1. Set up each project above. LONG builds `Statements` only, because its `Main` is about 175k modules.
+1. Set up each project above. LONG builds `Statements` only; its top module `Main` is never built.
    Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
    was built on Windows with core.autocrlf=true; each project's own files' line endings are in `MANIFEST.json`
    `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). To reproduce that

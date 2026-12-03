@@ -1,0 +1,768 @@
+{
+ "label": "TRIAGE",
+ "source": "evidence/long_census.json kept_list",
+ "kept": 89,
+ "by_kind": {
+  "export": 38,
+  "macro": 5,
+  "use": 46
+ },
+ "all_lines_agree": true,
+ "kinds": {
+  "use": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+  "export": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+  "macro": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier."
+ },
+ "lines": [
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/Degenerations/PullChartIsLB.lean:15",
+   "line": "export ReciprocityTheory.ChartRestriction.G.Geo.Tor (valR)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 1
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/Divisors/EntireEqOfHalfPlane.lean:13",
+   "line": "export Neutral.B1 (Ideles)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 1
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/Divisors/EntireEqOfHalfPlane.lean:14",
+   "line": "export Formalism.L2.Host (hcharSub HChar infDiag)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 3
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/Divisors/EntireEqOfHalfPlane.lean:15",
+   "line": "export Formalism.L2.Host.HChar (LevelLe UnrAt val IsUnitary)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 4
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/Divisors/TupleReadBaseTupleEqFamily.lean:136",
+   "line": "export Formalism.IndefR (errCan phEff)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 2
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/OverOnePrimeOfCardLeOne.lean:12",
+   "line": "export _root_.Formalism.L2.Col (",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 98
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/AcrisTorsionFreeComplete.lean:23",
+   "line": "export GlobalTheory.MemLoc (Core)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 1
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Definitions/TwistedInnerProducts/IsLevDatHalfLatInd.lean:20",
+   "line": "export GlobalTheory.TowerCov (IsLevN LevN LevN.one modN KgW InKN IsLevDat IsCompFn IsLevG serAt TowerRat AdaptL TowerInt)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 13
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Proofs/FormalGroupCharts/ExistsFormalBiextMap.lean:96",
+   "line": "local macro \"push_map\" h:ident : tactic =>",
+   "rule": "K-ident",
+   "kind": "macro",
+   "reason": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/IsClassSystem.lean:29",
+   "line": "scoped macro \"geo_cases \" h:ident D:ident D':ident : tactic =>",
+   "rule": "K-ident",
+   "kind": "macro",
+   "reason": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SetupRelIffSameData.lean:21",
+   "line": "scoped macro \"set_cases \" h1:ident h2:ident N:ident N':ident X:ident X':ident : tactic =>",
+   "rule": "K-ident",
+   "kind": "macro",
+   "reason": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/RingSpecNormalisedCharacterEq.lean:75",
+   "line": "scoped macro \"copy_cases \" h:ident D:ident D':ident : tactic => `(tactic| (",
+   "rule": "K-ident",
+   "kind": "macro",
+   "reason": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AbelianVarietyTheory/Proofs/UnitaryExistence/TanLinOfCombLinear.lean:20",
+   "line": "export GlobalTheory.ReframeClauses (isPullback_dualMap epi_dualMap isCombAt_bc isTanAt_of_isCombAt isEigAt_of_isCombAt id_appLE_apply",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 23
+  },
+  {
+   "at": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/CrystallineOrdinaryIdeals/Imports.lean:6",
+   "line": "export UpperTheory.V.Loc.Dat3 (IsInertiaInfiniteCyclotomic IsFr s0 fr cc sh ordIdeal tr dd del IY Icr primesAt0 It Rt On PtsCr CrPts)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 18
+  },
+  {
+   "at": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean:102",
+   "line": "theorem zeta_iff : Zeta ↔ RiemannHypothesis := Iff.rfl",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean:13",
+   "line": "theorem UpperTheory.FinalTheorems.riemannHypothesis : RiemannHypothesis :=",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/AutomorphicArithmetic/CharacterBoxes/RiemannHypothesisOfEveryCharacter.lean:215",
+   "line": "theorem UpperTheory.riemannHypothesis_of_everyCharacter (h : UpperTheory.EveryCharacter) : RiemannHypothesis := by",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/WeilBound/CoreStatements/HodgeTatePoints/CcBase.lean:81",
+   "line": "macro \"evs\" \" at \" h:ident : tactic => `(tactic| simp (disch := ztac) only [FGLaw.add, ev_mul', ev_one, ev_ev, evV_cons,",
+   "rule": "K-ident",
+   "kind": "macro",
+   "reason": "A macro whose syntax category is tactic: it fires only on its own atom in tactic position, never on a term identifier.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Development/WeilBound/CoreStatements/MeasureExistence/ExistsMeas.lean:42",
+   "line": "export PositivityTheory.MatrixIdentityOffBase (exists_meas)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 1
+  },
+  {
+   "at": "src/Formalism/GammaFactorNonvanishing/CritLine.lean:29",
+   "line": "theorem Formalism.VW.rh_of_every (h : UpperTheory.EveryCharacter) : RiemannHypothesis :=",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/GammaFactorNonvanishing/RhOfRight.lean:5",
+   "line": "theorem Formalism.VW.rh_of_right (hz : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s ≠ 0) : RiemannHypothesis := by",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/GammaFactorNonvanishing/RhOfRight.lean:6",
+   "line": "unfold RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/HalfLinks/Statement.lean:149",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/JacobiWeightFamilies/Statement.lean:71",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/LocalToGlobal/GlobalTheory/ConcTop.lean:104",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/LocalToGlobal/SiegelLatticeTheory/CasimirReductionTheory/OneParameterDerivatives/TauReduction/Imports.lean:5",
+   "line": "export Formalism.L2.SG.LitS (ReductionTau)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 1
+  },
+  {
+   "at": "src/Formalism/LocalToGlobal/SiegelLatticeTheory/CasimirReductionTheory/OneParameterDerivatives/TauReduction/Imports.lean:9",
+   "line": "export Formalism.L2.SG.LitS.Size (latSet coordV gramV Sub ht size tau1)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 7
+  },
+  {
+   "at": "src/Formalism/LocalToGlobal/SiegelLatticeTheory/HaarTransversals/UnitaryHaarProducts/HermitianETransportInvariant.lean:1850",
+   "line": "export Level (prV prV_apply hT_f_e prV_e prV_f prV_Lb Lb_le projection_preserves_lattice toV crd_toV toV_crd toV_add toV_sub toV_smul toV_sum hE iota_hE prE toV_prE prE_L prA prA_apply incl_sub incl_smul incl_sum prA_incl incl_mem_Lf prA_Lf",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 96
+  },
+  {
+   "at": "src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/FockDegreeOne/EqZeroOfFockInnerSelfRe.lean:10",
+   "line": "export FockRaiseLowInner (fockInner_X_mul fockInner_mul_X fockInner_sum_left fockInner_sum_right",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 16
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/AdmissibleBoundsFromSource.lean:16",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (f3 Kpp)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 2
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/AmplitudeAndVolumeBounds.lean:19",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (embU succMin dualZ ForAmpH absMinor)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 5
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/AuxiliaryNormPrimes.lean:19",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (embU succMin dualZ)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 3
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/BlockEstimateTheorem.lean:16",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (Jop scalMat mulAfter Op4 op4Mul tens1 tens2 RhOp thLog fsFun Umat modL JL TmatVStar ncGap",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 42
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/BlockEstimateTheorem.lean:104",
+   "line": "export Formalism.MainNotions.S.LocalFrameAxioms (LocMatch FrameAx PsiAx k_le_nS Nlet)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 5
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/BranchingAndRankConstants.lean:13",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (volU ForAmpH)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 2
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/FamilyBlockLiftEstimate.lean:36",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (levOf headEl cutF)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 3
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/GlobalAssemblyOfStatements.lean:11",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (DefiniteComplementRank Lem1 Lem2 LatticeSpanEquality ThmA HyperplaneEquality ThmB)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 7
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/GluingLemmasAndTheorems.lean:10",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (DefiniteComplementRank Lem1 Lem2 LatticeSpanEquality ThmA HyperplaneEquality ThmB)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 7
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/HereditaryPositivity.lean:14",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (Jop scalMat mulAfter Op4 op4Mul tens1 tens2 RhOp thLog fsFun Umat modL JL TmatVStar ncGap",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 21
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/LatticeIndexAndWeightTheory.lean:19",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (KTwoParameterConditions TermsPP Kpp hNC CloudNodeShape q0 minkM)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 7
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/LocalBesselAndTopKernel.lean:515",
+   "line": "export Formalism.MainNotions.S.LocalFrameAxioms (LocMatch FrameAx PsiAx k_le_nS Nlet)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 5
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/MassAndBranchingHypotheses.lean:19",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (embU succMin dualZ)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 3
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/OnePlaceEstimates.lean:689",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (Jop scalMat mulAfter Op4 op4Mul tens1 tens2 RhOp modL JL fsFun Umat levOf haarOf cutF",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 35
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/RadialChainStatements.lean:17",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (Jop scalMat mulAfter Op4 op4Mul tens1 tens2 RhOp thLog fsFun Umat modL JL TmatVStar ncGap",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 44
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/RadialChainStatements.lean:113",
+   "line": "export Formalism.MainNotions.S.LocalFrameAxioms (LocMatch FrameAx PsiAx k_le_nS Nlet)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 5
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/RadialLemmaE.lean:14",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (Jop scalMat mulAfter Op4 op4Mul tens1 tens2 RhOp thLog fsFun Umat modL JL TmatVStar ncGap",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 29
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/RadialRules.lean:13",
+   "line": "export Formalism.MainNotions.S.UnitaryLevelOperators (lenI AEq mid3 wnormSq)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 4
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/CuspSpanNormBounds/UniformConstantsAndStatements.lean:15",
+   "line": "export Formalism.MainNotions.S.UnitaryVolumeMass (Kng scalG)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 2
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/Divisibility/SchurIrreducible.lean:14",
+   "line": "export Formalism.BasicNotions.TH (Ix Mat Jm upq sameBlock IsKC IsPC pR posC Eab hsNorm adjZ conjR IsLieAct wtSub hwSub IsHW KStable OfType casimir GKMod UGKMod GrpData URep KFin IsDer IsDerC Smooth CasEig UgSpan opE DSRep Ln Pol lineSign li",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 83
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/GlobalSchurBounds/RamificationTwoAndConjugationAtQAndD.lean:1004",
+   "line": "(h7 : FamilyTopBoundAbsolute Fm ε0) (hS : SizesFe Fm ε0) : RiemannHypothesis := by",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/GlobalSchurBounds/ZetaZeroFreeRegion.lean:267",
+   "line": "(∃ ε0 : ℝ, 0 < ε0 ∧ AdmFe Fm ε0 ∧ SizesFe Fm ε0) → RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean:17",
+   "line": "export Formalism.MainNotions.LocalTheoryWindows (LT LT.thin LT.up LT.down LT.thick LT.size LT.win LT.ok CutsOK thickLv ro)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 11
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean:19",
+   "line": "export Formalism.MainNotions.TruncatedSeriesCountingBounds (Thick Clusters ColLeR)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 3
+  },
+  {
+   "at": "src/Formalism/SharpRestriction/ValuationFrobeniusEpsilon/UnitaryThreeHeightBounds.lean:17",
+   "line": "export Formalism.MainNotions.V (ChiConj degQ ChiConj.refl ChiConj.symm)",
+   "rule": "K-export",
+   "kind": "export",
+   "reason": "A namespace export whose name list does not contain a name equal to or ending in RiemannHypothesis or riemannHypothesis, any case. Checked on the whole export, continuation lines included, from evidence/long_census_exports_full.json (the census line is cut at the first line or 240 characters).",
+   "line_agrees_with_kind": true,
+   "export_names_read_whole": 4
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Chain2aCoreNoAnalytic.lean:396",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Chain2aCoreNoAnalytic.lean:402",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Chain2aCoreNoAnalytic.lean:508",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Chain2aCoreNoAnalytic.lean:578",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/FixedEpsilonConcreteGrowthBound.lean:108",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/GrowthBoundGivesRiemannHypothesis.lean:134",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/GrowthBoundGivesRiemannHypothesis.lean:141",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/GrowthBoundGivesRiemannHypothesis.lean:181",
+   "line": "(∀ ε : ℝ, 0 < ε → ε < ε₁ → ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ReducedGrowthInequalityDataExists Cd C ε x) → RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Losses5OfLossHypD.lean:112",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Losses5OfLossHypD.lean:123",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Losses5OfLossHypD.lean:196",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/Losses5OfLossHypD.lean:207",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/PowerBoundGivesRiemannHypothesis.lean:15",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SChain.lean:95",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SChain.lean:101",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SChain.lean:250",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:143",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:290",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:525",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:663",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:674",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:781",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SmoothedRemainderRealIntegralFormula.lean:383",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SmoothedRemainderRealIntegralFormula.lean:406",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SmoothedRemainderRealIntegralFormula.lean:431",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SmoothedRemainderRealIntegralFormula.lean:449",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/SizeWindowBrackets/SmoothedRemainderRealIntegralFormula.lean:470",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/Statement.lean:48",
+   "line": "RiemannHypothesis ∧ ∀ s : ℂ, 1 / 2 < s.re → DirichletCharacter.LFunction χ s ≠ 0",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/StatementOC.lean:71",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/ThickAverageLoss/Statement.lean:139",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/ThickAverageLoss/Statement.lean:172",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/WideWeightTheorem/Statement.lean:83",
+   "line": "RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Formalism/ZetaRealNonvanish.lean:74",
+   "line": "def RHofHalfPlane : Prop := (∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0) → RiemannHypothesis",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Main.lean:4",
+   "line": "theorem riemannHypothesis : RiemannHypothesis := rhOfAll",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  },
+  {
+   "at": "src/Supplements/Kernels/MainTheorems.lean:9",
+   "line": "theorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi",
+   "rule": "K-token",
+   "kind": "use",
+   "reason": "A use of RiemannHypothesis (as a type, a conclusion or in unfold), or a declaration of a constant with another name. No kept line declares a constant whose last component is RiemannHypothesis.",
+   "line_agrees_with_kind": true
+  }
+ ]
+}

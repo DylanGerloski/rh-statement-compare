@@ -1,7 +1,7 @@
 {
  "label": "TRIAGE",
  "format": "kcompare-package-1",
- "built": "2026-12-03T19:04:33Z",
+ "built": "2026-12-03T19:19:10Z",
  "run_started": "20261203T112048Z",
  "tool_shas_at_run": {
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
@@ -12,8 +12,8 @@
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
-  "package.py": "cf12098971d5f245a2801d622417dc9914fb2df5935b525633986c08cb73ff82",
-  "README.md": "1614dc20dace35f50aa24cfcf3f0f49ad50d9c0caf7eda4512bd2a30dfdbcfb8",
+  "package.py": "f4214a6df72e8159d262ecd220e7739ad6d52f299ec8225750edfd7f02faaa5c",
+  "README.md": "3b9f4d0aebf4c3ae50256863b34a386e41af97fa54df0772c6fa920efe9d26fd",
   "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
   "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
  },
@@ -244,6 +244,7 @@
  },
  "files": {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+  "checks/census_kept.json": "5320c4cc7bfc6e639058562381585f0cf9bb909059fc903958ac069fea1c30e0",
   "checks/d_names.json": "cf01ffb8d4d0dc3ce771b0fbe6a99bd59ecde761e8efc0020796c304ab4829c2",
   "checks/structural.json": "dd41102149d95816da6cc3ad43bbc860d7336d2c10a7f01bf809e52f14262b6a",
   "evidence/d_first20_modules.log": "81f4ad20af05d511a93254df74c3625528b0afefd20bfa4987d3b1217e55c368",
@@ -251,6 +252,7 @@
   "evidence/iia_head_base.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
   "evidence/iia_head_restored.log": "b3a86542f6732951c10d4f6500b1f6c9a4135fac679b56b65009ac25b5097ac5",
   "evidence/long_census.json": "39404f728ed702f1c916cf9610cb81b190035d1cf7eb0013be3ac78edee325a4",
+  "evidence/long_census_exports_full.json": "3967334cf78dd37e56cb8dcd2df08b87fdc69e488d923958490da87023432a8a",
   "evidence/long_census_plants.json": "69ef758e3ac4e85fb30ded2191c7f66ea922d28fe6a8c611409fcf08084eb851",
   "evidence/long_iia_summary.json": "e0630ac45a9ea23ebae0e8c86e206b422ff803795fdea05558719e2ed472575f",
   "evidence/shorta_pin.json": "ac976f230bdb8d23723066843f0b0419795cce9726bff1bad5feb549b74285ba",
@@ -272,8 +274,8 @@
   "plants/plants_short_b/work/shadow_g_src/KPlant.lean": "79b947791d2d05e814df0d63ef21fc50f2ee589ae221a39bf8380d24539b23aa",
   "plants/plants_short_b/work/shadow_k0_src/KPlant.lean": "9cb0694e06b9092a47163b79291be600022e20a5d9813a2f44cde462ecedcf61",
   "plants/plants_short_b/work/shadow_z0_src/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef",
-  "README.md": "2da4b06b893cd89dc76dc12c1fdd6e9e5e56200a7cae89051f7e28baefea0237",
-  "RERUN.md": "b18c8f8c36dde0170f3158a49e7756081006679018d68c803d4263fdfd97b512",
+  "README.md": "5d464a7dfc52b9f9bba9402fc8d01a368604bafdb77b211ea905c6d2a33badbe",
+  "RERUN.md": "e88798fd04cafa941c6fd00406db24d92e130dfa0a506e65e8ee825434419c41",
   "run/all.json": "a8d901e788129a7e1560330e61fa92454a515211aaeeabf40d4144fc5bf21f57",
   "run/compare_long_short_a/a.hashes.tsv": "4678fee1140b1a7f3b62df38fd5dfb6d9c0fabcab0d12f4d29242f2d45ac2f1b",
   "run/compare_long_short_a/attrib/a.modules.tsv": "32cc4aa4ec42483ddb3d7a72a67aa91378fb0184f0f7a0999126ca6e591c8522",
@@ -454,8 +456,8 @@
   "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
-  "tool/package.py": "cf12098971d5f245a2801d622417dc9914fb2df5935b525633986c08cb73ff82",
-  "tool/README.md": "1614dc20dace35f50aa24cfcf3f0f49ad50d9c0caf7eda4512bd2a30dfdbcfb8",
+  "tool/package.py": "f4214a6df72e8159d262ecd220e7739ad6d52f299ec8225750edfd7f02faaa5c",
+  "tool/README.md": "3b9f4d0aebf4c3ae50256863b34a386e41af97fa54df0772c6fa920efe9d26fd",
   "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
  }
 }
