@@ -2,8 +2,9 @@
 
 TRIAGE marks every result here as not yet reproduced by an independent rerun. kcompare sits beside existing tools:
 lean4export, which exports a Lean environment's declarations, and Lean's Comparator (`lake comparator`), which checks
-a statement and its dependencies between two exports in one environment and stops at the first mismatch. The
-package README's "Earlier work" section names the public runs of the latter on these libraries.
+a statement and its dependencies between two exports in one environment and stops at the first mismatch
+([Compare.lean line 55 at Lean v4.35.0](https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Compare.lean#L55)). The package README's "Earlier work" section names
+earlier runs of it: one public replay on grh-compact, and one experiment on RiemannHypothesis-shaped targets.
 
 Given two built Lean 4 projects and a declaration, kcompare walks the closure of that declaration's
 kernel terms on each side, hashes every constant in it, and diffs the hashes by name. The two sides may
@@ -13,7 +14,8 @@ use different Lean toolchains and Mathlib pins, so a `.olean` from one side neve
     python kcompare.py self    --a DIR --decl NAME [--import MOD]...        # plant (f): two exports, same side
     python kcompare.py selftest --tc-a TOOLCHAIN --tc-b TOOLCHAIN          # toy plants a-g, u and v under two toolchains
     python kcompare.py unittest                                            # driver only, no Lean
-    python rh_instance.py all --long DIR --short-a DIR [--short-b DIR] --tc-a TC --tc-b TC --long-iia FILE [--resume]
+    python rh_instance.py all --long DIR --short-a DIR [--short-b DIR] --tc-a TC --tc-b TC --long-iia FILE \
+        [--long-evidence FILE]... --out DIR [--resume]
 
 `--import` defaults to the one module in the project's source dir that declares the decl, and the tool
 refuses when that is ambiguous. Every export runs `lake env lean --run kexport.lean` with the project as
@@ -67,13 +69,14 @@ shadow directory, and the export puts that directory first on the search path (`
 ## RH instance (rh_instance.py)
 - **The statement's closure** (called R0 in the tool's code and records): Mathlib's `RiemannHypothesis` under the module that declares it,
   `--import Mathlib.NumberTheory.LSeries.RiemannZeta --root RiemannHypothesis`.
-- **Control z0:** RiemannZeta recompiled unchanged must diff empty against the real one.
+- **Control z0** (the zero-change control): RiemannZeta recompiled unchanged must diff empty against the real
+  one. Its result is `run/plants_short_a/z0/diff.txt` and `run/plants_short_b/z0/diff.txt`, both empty.
 - **Plants:** (a) and (c) patch RiemannZeta. (b), (d), (e) and (g) use a new module `KPlant` whose root
   `KPlant.wrap` contains RiemannHypothesis. (f) is a self-compare.
 - **`rootcheck`:** the statement's closure must give, byte for byte, the same table as the walk under the top
   module (`--import Main`), with both walk counts. It also prints the top decl's type head from inside Lean. On
-  SHORT this checks the library's own top theorem; the run stops when that theorem's type is not exactly the bare
-  constant `RiemannHypothesis` (printed as a CLOSED head). On LONG it is an extra stage (the statement's closure
+  SHORT this checks the library's own top theorem. The printout reads "cheap route OPEN" when that theorem's type
+  is exactly the bare constant `RiemannHypothesis`, and "CLOSED" otherwise; CLOSED stops the run. On LONG it is an extra stage (the statement's closure
   against `Statements`), labelled so.
 - **How LONG is identified.** LONG's top theorem is `riemannHypothesis`, declared at src/Main.lean:4
   (`checks/census_kept.json`). Its top module `Main` is never built, and its `Statements` module has no line
@@ -81,12 +84,14 @@ shadow directory, and the export puts that directory first on the search path (`
   run beside this tool. The first, the head check: its theorem statement, elaborated under its own Lean, has Mathlib's `RiemannHypothesis` at its head (with a deliberately altered
   copy seen to change), and the second, a text search of the whole commit for any other definition the name could resolve to.
   `all --long-iia FILE` takes the head check's summary (`iia` in file names is the tool's label for it). It passes only with both of its verdicts PASS, `rev` at
-  LONG's pin, `runs.base.head_rc` 0, `head` RiemannHypothesis and `error` null. Otherwise the run stops LONG NOT
+  LONG's pin, `runs.base.head_rc` 0 (the head check's exit code on the unaltered statement), `head` RiemannHypothesis and `error` null. Otherwise the run stops LONG NOT
   ESTABLISHED. `--long-evidence FILE` (repeatable) carries the search's outputs and scripts into the package with
   their sha256.
 - **LONG's tree** is checked at every start and resume. `src/Statements.lean` must hash to its blob at commit 40e56bab, and
   every `Statements.olean` must be newer than it, so a plant left by a crashed altered-copy check refuses the run. The gate
-  re-hashes the first check's two head logs against the summary's `log_sha256`, and carries them as evidence.
+  re-hashes the head check's two logs, `evidence/iia_head_base.log` (the unaltered statement) and
+  `evidence/iia_head_restored.log` (the statement after the altered copy was restored), against the summary's
+  `log_sha256`, and carries them as evidence.
 - **Every LONG compare walks the statement's closure:** RiemannHypothesis's closure under the one module that
   declares it, on both sides.
 - **`all --resume`** finishes a run in two parts (SHORT-A first, SHORT-B after it is built). It refuses a
@@ -104,9 +109,10 @@ counts and every PROJECT / OTHER / NOT FOUND name go to `COMPARE_DIR/attrib.json
 `package.py build` also writes `checks/structural.json` (read-only: git and directory listings): every export's
 H lines; for each side's lake-manifest package, HEAD = manifest rev and an empty
 `git status --porcelain --untracked-files=no`; and for the search path of every export the README reports from (the rootcheck_, self_ and
-compare_ stages; the tool's code calls them page checks), each top-level module name with the roots holding it. Plant exports are listed but are not a check: their
+compare_ stages; the tool's code calls them page checks, meaning the exports whose numbers the package README
+prints), each top-level module name with the roots holding it. Plant exports are listed but are not a check: their
 overlay is a second holder of Mathlib by design. `structural_holds` in MANIFEST.json is true only when
-all of it holds. The README says where the differences lie only with
+all of it holds. The package README.md says where the differences lie only with
 structural_holds true and every attributed name in mathlib or core, and it names that compare's attrib.json for the
 counts by package; otherwise "differs, not classed".
 

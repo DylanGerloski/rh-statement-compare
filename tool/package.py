@@ -665,6 +665,20 @@ def census_kept(out: Path) -> dict | None:
             "kinds": {v[0]: v[1] for v in CENSUS_KINDS.values()}, "lines": rows}
 
 
+def tc_of(out: Path, gh) -> str:
+    """'v4.33.1 (githash 819816b2e0; ...)': the toolchain a githash ran under, from the compare manifest that records both."""
+    gh = str(gh)
+    for m in sorted((out / "run").glob("compare_*/manifest.json")):
+        r = json.loads(m.read_text(encoding="utf-8"))
+        for side in ("a", "b"):
+            x = r.get(side) or {}
+            if gh in (x.get("lean_githash") or []):
+                tc = (x.get("pins") or {}).get("lean_toolchain", "?").split(":")[-1]
+                return (f"{tc} (githash {gh[:10]}; the pairing is side {side}'s `lean_toolchain` and `lean_githash` in "
+                        f"`{m.relative_to(out).as_posix()}`)")
+    return f"githash {gh[:10]} (no packaged manifest pairs it with a toolchain)"
+
+
 def long_text(out: Path) -> str | None:
     """How LONG is identified, with its limit, written beside every result that uses LONG, in plain words (his inbox
     row 2086), read from the packaged evidence; None without it."""
@@ -676,7 +690,7 @@ def long_text(out: Path) -> str | None:
     t = (f"The long library's top theorem, `riemannHypothesis` (src/Main.lean:4, a line listed in "
          f"`checks/census_kept.json`), is never built, so LONG is identified by two other checks. First, the head check: "
          f"its theorem statement, elaborated under its own Lean, has Mathlib's `{a.get('head')}` constant at its head, "
-         f"at commit {str(a.get('rev'))[:10]} under Lean {str(a.get('githash'))[:10]}, and the same check on a "
+         f"at commit {str(a.get('rev'))[:10]} under Lean {tc_of(out, a.get('githash'))}, and the same check on a "
          f"deliberately altered copy saw the change (`evidence/long_iia_summary.json`, the head check's summary: head "
          f"check {v.get('ii_a')}, altered copy {v.get('ii_c')}).")
     if ce.exists():
@@ -704,10 +718,11 @@ def long_text(out: Path) -> str | None:
 # (receipt-archives/2026-11-24-lean-check-comparison.md and receipt-archives/apci-comparator) and of
 # someniceguy86/public-rh-comparator-replay. Nothing in it says "first", "new", "novel" or "only".
 PRIOR_RT = "https://github.com/Grativy6/rh_proof_redteam"
+CMP = '[Compare.lean line 55 at Lean v4.35.0](https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Compare.lean#L55)'
 PRIOR = {
     "earlier": (
-        f"Christopher Pang's red-team ([Grativy6/rh_proof_redteam]({PRIOR_RT})) compared his own Lean corpus with the "
-        f"original release of the long library on 24 November 2026; this package does not check that his copy is the "
+        f"Christopher Pang's red-team ([Grativy6/rh_proof_redteam]({PRIOR_RT})) compared, in a receipt dated 24 November 2026, his own Lean "
+        f"corpus with the original release of the long library; this package does not check that his copy is the "
         f"commit LONG pins. For one lemma, his copy and the original had the same claim, the same five-line proof shape and "
         f"the same three axioms (propext, Classical.choice, Quot.sound), checked by type ascription, definitional equality and `collectAxioms`, plus a "
         f"toolchain-upgrade run of his corpus ([receipt]({PRIOR_RT}/blob/61deb690b00cf7138deed8ab2b2dc1de84a7026b/receipt-archives/"
@@ -717,11 +732,14 @@ PRIOR = {
         f"(`lake comparator`) at one pin (Lean 4.36.0, one Mathlib), with `RiemannHypothesis`-shaped targets; it "
         f"checks the statement's transitive dependencies between the two exports, and found no bypass. A separate public replay "
         f"([someniceguy86/public-rh-comparator-replay](https://github.com/someniceguy86/public-rh-comparator-replay), "
-        f"29 November 2026) runs `lake comparator` on the short library's own statement in one environment."),
+        f"29 November 2026) runs `lake comparator` in one environment on grh-compact (SHORT_A) at lsernau/grh-lean commit "
+        f"72fead102f, with roots `riemannHypothesis` and `riemannZeta_eq_zero_re`, under Lean v4.35.0, as its workflow "
+        f"file `.github/workflows/rh-replay.yml` shows."),
     "adds": (
-        "Beyond those runs, this package walks the statement's dependencies across two pins, each library at its own Mathlib and Lean. It hashes "
+        f"Beyond those runs, this package walks the statement's dependencies across two pins, each library at its own Mathlib and Lean. It hashes "
         "every kernel declaration in the statement's closure (theorem proofs skipped), lists every differing "
-        "declaration rather than stopping at the first mismatch, and attributes each one to the Mathlib or Lean-core version "
+        "declaration rather than stopping at the first mismatch, as `lake comparator` does "
+        f"({CMP}), and attributes each one to the Mathlib or Lean-core version "
         "each side pins."),
 }
 
@@ -774,7 +792,7 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
         first_n = len(d.get("first_n") or [])
         dl = (f"It was run: `evidence/d_summary.json` reads **{d.get('status')}**. It stopped while building the first "
               f"{first_n} of {d.get('unit')}'s own modules, after {d.get('total_cpu_s')} cpu-s. The first error "
-              f"(`evidence/{EVIDENCE_AS.get('d_cheap20.log')}`):\n\n"
+              f"(`evidence/{EVIDENCE_AS.get('d_cheap20.log')}`; `d_` in file names is the tool's label for the direct test):\n\n"
               f"    {fe.get('line', '').strip()}\n\n"
               f"{d.get('unit')} names a Mathlib constant that does not exist at the long library's Mathlib pin, so it "
               f"does not build there unedited.")
@@ -880,7 +898,9 @@ def rerun_text(summ: dict, projects: list[str], le: dict | None = None, pins_rec
         pin_lines.append(f"   - `<{role}>`: NO PIN FILE. Its commit rests on the build record alone.")
     pin_text = ("\n   Pin checks:\n" + "\n".join(pin_lines)) if pin_lines else ""
     roles = "\n".join(f"- `<{n}>`: the {n} lake project, cloned at its commit in `pins.json`, then built or fetched "
-                      f"(`lake exe cache get`, then `lake build` of the modules its roots import)." for n in projects)
+                      + ("(`lake exe cache get`, then `lake build Statements`; its top module `Main` is never built)."
+                         if n == "LONG" else
+                         "(`lake exe cache get`, then `lake build` of the modules its roots import).") for n in projects)
     tcs = summ.get("toolchains", {})
     own = []
     for n in projects:
@@ -902,17 +922,16 @@ Paths in every record are written as role placeholders. Each one must point at:
   {json.dumps(tcs) if tcs else "the two named in the run's selftest record"}, from `run/all.json`).{long_l}
 
 1. Set up each project above. LONG builds `Statements` only; its top module `Main` is never built.
-   Clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF). The packaged run
-   was built on Windows with core.autocrlf=true, git's Windows default (the setting itself is not recorded in a file
-   here; what it produced is). Each project's own files' line endings are in `MANIFEST.json`
-   `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). LONG is LF because its tree in
-   that run was not a git clone (it had no .git directory; not recorded in this package), so autocrlf never applied
-   to it. To reproduce that build
-   exactly, clone the short libraries with core.autocrlf=true instead. CR changes a kernel term only inside a
+   By default, clone with `git -c core.autocrlf=false clone ...` so the sources are the commit's own bytes (LF).
+   The packaged run's short libraries were checked out with CRLF line endings instead. Each project's own files' line
+   endings are in `MANIFEST.json`
+   `line_endings` ({", ".join(f"{k} {v['built_from']}" for k, v in sorted((le or {}).items()))}). LONG's own files are LF, so no CRLF
+   conversion applied to them. To reproduce the packaged run's bytes exactly, clone the short libraries with
+   core.autocrlf=true; the default above is for a rerun that wants the commit's own bytes. CR changes a kernel term only inside a
    multi-line string literal (Lean 4 behaviour, not tested here). The closure of Mathlib's `RiemannHypothesis` is drawn from Mathlib, the packages Mathlib depends on, and
-   Lean core. Every package's oleans are fetched by `lake exe cache get` (how they were obtained in the packaged run is not
-   recorded in this package), and core comes with elan's toolchain, so no
-   verdict on that closure depends on any source's line endings. `line_endings` in MANIFEST.json counts each
+   Lean core. If every package's oleans come from `lake exe cache get` and core comes with elan's toolchain, no verdict on
+   that closure depends on any source's line endings. How the oleans came in the packaged run is not recorded in this
+   package, so that conclusion holds only on this condition. `line_endings` in MANIFEST.json counts each
    project's own files, not .lake/packages.
    Pin checks of a CRLF tree read "equal to the commit's blobs up to CRLF->LF", never byte-equal.{pin_text}
 2. Run everything, in order. Each stage stops the chain on failure:
@@ -925,7 +944,8 @@ Paths in every record are written as role placeholders. Each one must point at:
 
    `--long-iia` is required: it is the head check's summary for LONG (described above), and without it the chain
    stops with LONG not established. `--long-evidence` carries the text-search records into the run with their
-   sha256. Both paths are relative to this package's root, so run the command from there.
+   sha256: `long_census.json` is the search itself, and `long_census_plants.json` is its control, the same search
+   run with two planted lines it had to keep (an export and a macro_rules line; both are in that file, and both were kept). Both paths are relative to this package's root, so run the command from there.
 
 3. Compare your `*.hashes.tsv` with `run/`. Each one is a sorted `name kind sha256` table over the closure.
    Equal tables mean equal kernel declarations under the hash defined in `tool/README.md`.
