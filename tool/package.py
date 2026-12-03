@@ -759,6 +759,30 @@ def lib_link(l: dict) -> str:
     return f"[{name}]({u}/tree/{l['commit']}{sub}) at commit {l['commit'][:10]}"
 
 
+def control_text(cd: Path, rl: list[str], libs: dict, dj: dict) -> str | None:
+    """His inbox row 2088: when both sides are the same commit of the same repo, on the same Lean and Mathlib (read from
+    pins.json and the compare's manifest.json), an all-identical compare is the control, and the README says so."""
+    if len(rl) != 2 or any(r not in libs for r in rl) or dj.get("differing") or dj.get("only_a") or dj.get("only_b"):
+        return None
+    la, lb = libs[rl[0]], libs[rl[1]]
+    if (la["url"], la["commit"]) != (lb["url"], lb["commit"]) or not (cd / "manifest.json").exists():
+        return None
+    m = json.loads((cd / "manifest.json").read_text(encoding="utf-8"))
+    tc, ml = set(), set()
+    for side in ("a", "b"):
+        pn = (m.get(side) or {}).get("pins") or {}
+        tc.add(pn.get("lean_toolchain"))
+        ml.add(next((x["rev"] for x in pn.get("packages", []) if x["name"] == "mathlib"), None))
+    if len(tc) != 1 or len(ml) != 1 or None in tc or None in ml:
+        return None
+    u = la["url"][:-4] if la["url"].endswith(".git") else la["url"]
+    return (f"This line is a control, not a finding. Both short libraries are the same commit of "
+            f"{u.split('github.com/')[-1]} ({la['commit'][:10]}, `pins.json`), on the same Lean "
+            f"({next(iter(tc)).split(':')[-1]}) and the same Mathlib ({next(iter(ml))[:10]}) "
+            f"(`run/{cd.name}/manifest.json`), so {dj['walked_a']} of {dj['walked_b']} identical is expected. It shows "
+            f"the tool reports no difference where none can exist.")
+
+
 def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: dict, pins_rec: dict, sc: dict,
                 dn: dict | None = None, lt: str | None = None, libs: dict | None = None) -> str:
     """The package's front page (Hearth #82002 item 3). It leads with what has never been checked, then the test, then
@@ -781,6 +805,9 @@ def readme_text(run: Path, summ: dict, projects: dict, evidence: list[str], le: 
                      + (f" (counts by package: `run/{cd.name}/attrib.json`)." if (cd / "attrib.json").exists() else "."))
         if lt and "LONG" in rl:
             lines.append("  - " + lt)
+        ctl = control_text(cd, rl, libs or {}, dj)
+        if ctl:
+            lines.append("  - " + ctl)
     rc = [f"`run/{k}/`" for k, v in st.items() if k.startswith("rootcheck_short") and v.get("byte_equal")]
     plants = [k for k, v in st.items() if k.startswith("rh_plants") and v.get("ok")]
     d = None
