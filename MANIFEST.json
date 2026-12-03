@@ -1,7 +1,7 @@
 {
  "label": "TRIAGE",
  "format": "kcompare-package-1",
- "built": "2026-12-03T18:02:38Z",
+ "built": "2026-12-03T18:05:43Z",
  "run_started": "20261203T112048Z",
  "tool_shas_at_run": {
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
@@ -12,7 +12,7 @@
   "kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660",
-  "package.py": "6a8d2eaa671b22bc488f5c78a696a84d6cbb9f00a06ef8545aa5b7eec609e9b5",
+  "package.py": "a9fc3374636ab7052c850fe84d08527346b073861a1da0a8717ed34f5d7c7eb0",
   "README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
   "kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
   "attrib.py": "b0ac9b4e8bac6d32f21a2ab02a0eeff421f535fe6e1c44d2c7047ca931ebde77"
@@ -243,6 +243,7 @@
   "compare_short_b_short_a": 0
  },
  "files": {
+  ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   "checks/d_names.json": "cf01ffb8d4d0dc3ce771b0fbe6a99bd59ecde761e8efc0020796c304ab4829c2",
   "checks/structural.json": "dd41102149d95816da6cc3ad43bbc860d7336d2c10a7f01bf809e52f14262b6a",
   "evidence/d_cheap20.log": "81f4ad20af05d511a93254df74c3625528b0afefd20bfa4987d3b1217e55c368",
@@ -453,7 +454,7 @@
   "tool/kcompare.py": "4b118d92bf194263ddeb4f135629361f5debb5cb83fb55ea45342384bb94c52e",
   "tool/kexport.lean": "71f61266eb15848f7e96eefea501c4b69dc80f0e48b9b62b44a04c33e288f95c",
   "tool/kmodules.lean": "1065eeecc3ae403d90e455a22fb77917c7c73b55452aed264b2253d01d085a7d",
-  "tool/package.py": "6a8d2eaa671b22bc488f5c78a696a84d6cbb9f00a06ef8545aa5b7eec609e9b5",
+  "tool/package.py": "a9fc3374636ab7052c850fe84d08527346b073861a1da0a8717ed34f5d7c7eb0",
   "tool/README.md": "a0d2fe97c9578972579bd8004a5b58e9ed9e0fb87839887b93c7530b209b71b0",
   "tool/rh_instance.py": "6f2b6b69e0d7ba73a39022974398c7a2e474a5d0bdb92149068deb4ffced1660"
  }

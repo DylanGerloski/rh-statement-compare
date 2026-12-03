@@ -230,6 +230,9 @@ def build(run: Path, out: Path, pins: Path | None, tool_dir: Path = HERE, requir
     (out / "README.md").write_text(scrub_text(readme_text(run, summ, projects, list(extra_evidence or []), le,
                                                           pins_rec, sc, dn, long_text(out)), pmap), encoding="utf-8",
                                    newline="\n")
+    # a clone under core.autocrlf=true (git's Windows default) would rewrite every text file to CRLF on checkout and
+    # fail every sha256 in MANIFEST.json; `* -text` keeps each file's bytes (Smith, from a clone test, 2026-12-03)
+    (out / ".gitattributes").write_bytes(b"* -text" + bytes([10]))
     hits = scan(out)
     if hits:
         shutil.rmtree(out)
@@ -798,6 +801,8 @@ def selftest() -> int:
         aj = (pkg / "run" / "all.json").read_text(encoding="utf-8")
         t("evidence copied, its path written as evidence/<name>", (pkg / "evidence" / "iia.json").exists()
           and '"evidence/iia.json"' in aj and str(evd) not in aj)
+        t(".gitattributes keeps every file's bytes in a clone, and is listed",
+          (pkg / ".gitattributes").read_bytes() == b"* -text" + bytes([10]) and ".gitattributes" in man["files"])
         t("plant source copied", (pkg / "plants" / "plants_short_a" / "work" / "shadow_a_src" / "Mathlib" / "RZ.lean").exists())
         t("check passes on the fresh package", check(pkg) == 0)
         (pkg / ".git" / "objects").mkdir(parents=True)
